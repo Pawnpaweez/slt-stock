@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8D49B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F8D49B'/%3E%3Cstop offset='1' stop-color='%23F89B9B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2375BDE0'/%3E%3Ccircle cx='32' cy='42' r='17' fill='url(%23g)'/%3E%3Crect y='42' width='64' height='22' fill='%2375BDE0'/%3E%3C/svg%3E">
+<title>SLT Stock — Solar Accessories Inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================
+     SLT Stock — "Sunrise" theme
+     Palette: sky #75BDE0 · amber #F8D49B · peach #F8BC9B · coral #F89B9B
+     Sky blue = structure & interaction, warm tones = actions & alerts.
+     Text always uses the darker "ink" shades so it stays easy to read.
+     ===================================================== */
+  :root{
+    --sky:#75BDE0;
+    --amber:#F8D49B;
+    --peach:#F8BC9B;
+    --coral:#F89B9B;
+
+    --sky-ink:#26708F;
+    --sky-tint:#E4F2F9;
+    --amber-tint:#FEF4E1;
+    --peach-tint:#FEEFE6;
+    --coral-tint:#FEE9E9;
+    --coral-ink:#B04444;
+
+    --bg:#FFF9F2;
+    --surface:#FFFFFF;
+    --surface-2:#FFF7EC;
+    --surface-3:#FCEBD8;
+    --border:#F0E1D1;
+    --border-strong:#E6D2BC;
+
+    --text:#3B3748;
+    --text-dim:#5E5869;
+    --text-faint:#766F82;
+
+    /* names the scripts use for the status dot */
+    --gold:#F2B866;
+    --gold-dim:#75BDE0;
+    --teal:#5FBF9A;
+    --teal-dim:#E1F3EB;
+    --red:#BF4747;
+    --red-dim:#FEE9E9;
+
+    --radius:16px;
+    --shadow-sm:0 1px 2px rgba(120,80,40,.06), 0 3px 10px rgba(120,80,40,.06);
+    --shadow-md:0 12px 36px rgba(120,80,40,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(640px 260px at 88% -70px, rgba(248,212,155,.8), rgba(248,212,155,0) 70%),
+      linear-gradient(180deg, #DDEFF8 0%, #FDEBD3 55%, rgba(255,249,242,0) 100%) top / 100% 460px no-repeat,
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:var(--text); }
+
+  .app{ display:flex; min-height:100vh; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:272px;
+    flex-shrink:0;
+    background:linear-gradient(180deg, #FFFFFF 0%, #FFF8EE 100%);
+    border-right:1px solid var(--border);
+    padding:22px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .brand{ display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+  .brand-logo{ width:100%; max-width:228px; height:auto; display:block; }
+  .brand-logo-card{
+    width:100%;
+    background:#FFFFFF;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 14px rgba(248,188,155,.28);
+  }
+  .brand-logo-img{ width:100%; max-width:210px; height:auto; display:block; }
+  .brand-caption{
+    font-family:'Space Grotesk','Noto Sans Thai',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    color:var(--sky-ink);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    text-align:center;
+  }
+
+  .nav-section-label-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 8px;
+    margin-bottom:8px;
+  }
+  .nav-section-label{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .manage-cat-btn{
+    background:var(--sky-tint); border:1px solid #BFE0F0; cursor:pointer;
+    font-size:12.5px; font-weight:600;
+    color:var(--sky-ink);
+    padding:4px 11px;
+    border-radius:999px;
+  }
+  .manage-cat-btn:hover{ background:#D3EAF6; }
+  .nav-list{ list-style:none; display:flex; flex-direction:column; gap:3px; }
+  .nav-item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:14.5px;
+    color:var(--text-dim);
+    transition:background .12s ease, color .12s ease;
+    user-select:none;
+  }
+  .nav-item:hover{ background:var(--peach-tint); color:var(--text); }
+  .nav-item.active{ background:var(--sky-tint); color:var(--sky-ink); font-weight:600; box-shadow:inset 4px 0 0 var(--sky); }
+  .nav-item .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--border-strong);
+    margin-right:10px;
+    flex-shrink:0;
+  }
+  .nav-item.active .dot{ background:var(--sky); }
+  .nav-item-left{ display:flex; align-items:center; overflow:hidden; }
+  .nav-item-left span.label{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nav-count{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text-faint);
+    background:#FFF1E1;
+    padding:2px 9px;
+    border-radius:999px;
+    flex-shrink:0;
+  }
+  .nav-item.active .nav-count{ background:#fff; color:var(--sky-ink); }
+
+  .sync-row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; color:var(--text-dim); font-size:13px; font-weight:500; }
+  .sync-dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(95,191,154,.6);
+    animation:pulse 2s infinite;
+    flex-shrink:0;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(95,191,154,.5); }
+    70%{ box-shadow:0 0 0 7px rgba(95,191,154,0); }
+    100%{ box-shadow:0 0 0 0 rgba(95,191,154,0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sync-dot{ animation:none; }
+  }
+
+  .publish-banner{
+    display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline;
+    background:var(--coral-tint); color:#7D2F2F;
+    border:1px solid #F8C4C4;
+    border-radius:14px;
+    padding:12px 16px;
+    font-size:14px;
+    font-weight:500;
+    margin-bottom:18px;
+  }
+  .publish-banner-hint{ color:#9A4A4A; font-size:13px; font-weight:400; }
+  .publish-banner strong{ color:#7D2F2F; }
+
+  .file-controls{ display:flex; gap:8px; margin-top:12px; }
+
+  .cat-manage-list{ display:flex; flex-direction:column; gap:8px; max-height:340px; overflow-y:auto; }
+  .cat-manage-row{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 12px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    transition:opacity .12s ease;
+  }
+  .cat-manage-row.dragging{ opacity:0.4; }
+  .cat-drag-handle{
+    display:flex; align-items:center; justify-content:center;
+    width:20px; height:22px; flex-shrink:0;
+    color:var(--text-faint);
+    cursor:grab;
+  }
+  .cat-drag-handle svg{ width:16px; height:16px; }
+  .cat-reorder-btns{ display:flex; flex-direction:column; flex-shrink:0; }
+  .cat-reorder-btn{
+    background:none; border:none; cursor:pointer;
+    color:var(--text-faint);
+    font-size:9px;
+    line-height:1;
+    padding:3px 5px;
+  }
+  .cat-reorder-btn:hover:not(:disabled){ color:var(--sky-ink); }
+  .cat-reorder-btn:disabled{ opacity:0.25; cursor:default; }
+  .cat-rename-input{
+    flex:1;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:8px;
+    padding:7px 9px;
+    color:var(--text);
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-size:14.5px;
+  }
+  .cat-rename-input:hover{ border-color:var(--border-strong); }
+  .cat-rename-input:focus{ outline:none; border-color:var(--sky); background:#fff; box-shadow:0 0 0 3px rgba(117,189,224,.25); }
+  .cat-manage-count{
+    font-size:12.5px; color:var(--text-faint);
+    white-space:nowrap;
+  }
+  .cat-reassign{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    font-size:13.5px; color:var(--text-dim); width:100%;
+  }
+  .cat-reassign select{
+    background:#fff; border:1px solid var(--border-strong); border-radius:10px;
+    color:var(--text); padding:7px 10px; font-size:14px;
+  }
+  .cat-add-row{ display:flex; gap:8px; margin-top:14px; }
+  .cat-add-row input{
+    flex:1;
+    min-height:42px;
+    background:#fff;
+    border:1px solid var(--border-strong);
+    border-radius:12px;
+    padding:0 14px;
+    color:var(--text);
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-size:14.5px;
+  }
+  .cat-add-row input:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(117,189,224,.25); }
+
+  .sidebar-footer{
+    margin-top:auto;
+    padding:14px 6px 0;
+    border-top:1px solid var(--border);
+    font-size:12.5px;
+    color:var(--text-faint);
+    line-height:1.55;
+  }
+
+  /* ---------- Main ---------- */
+  .main{ flex:1; min-width:0; padding:30px 36px 64px; max-width:1240px; }
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+  }
+  .page-title{
+    font-family:'Space Grotesk','Noto Sans Thai',sans-serif;
+    font-weight:700;
+    font-size:30px;
+    letter-spacing:-0.02em;
+  }
+  .page-title .accent{ color:var(--sky-ink); }
+
+  .topbar-actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+  .search-wrap{ position:relative; }
+  .search-input{
+    background:#fff;
+    border:1px solid var(--border-strong);
+    border-radius:12px;
+    min-height:42px;
+    padding:0 14px 0 40px;
+    color:var(--text);
+    font-size:14.5px;
+    width:250px;
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    transition:border-color .12s ease, box-shadow .12s ease;
+  }
+  .search-input::placeholder{ color:var(--text-faint); }
+  .search-input:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(117,189,224,.25); }
+  .search-wrap svg{
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:16px; height:16px; color:var(--text-faint);
+  }
+
+  .btn{
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    min-height:42px;
+    padding:0 18px;
+    border-radius:12px;
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    transition:transform .08s ease, box-shadow .15s ease, background .15s ease, filter .15s ease;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--amber) 0%, var(--peach) 55%, var(--coral) 100%);
+    color:#4A2626;
+    box-shadow:0 2px 8px rgba(248,155,155,.35);
+  }
+  .btn-primary:hover{ filter:brightness(1.04) saturate(1.05); box-shadow:0 4px 14px rgba(248,155,155,.45); }
+  .btn-ghost{ background:#fff; color:var(--text); border-color:var(--border-strong); }
+  .btn-ghost:hover{ background:var(--sky-tint); border-color:var(--sky); }
+  .btn-ghost.is-on{ background:var(--amber-tint); border-color:var(--peach); color:#8A4B1F; }
+  .btn-danger{ background:var(--coral-tint); color:#9B3535; border-color:#F8BFBF; }
+  .btn-danger:hover{ background:#FCD8D8; }
+  .btn-icon{ width:42px; padding:0; }
+  .btn-icon svg{ width:19px; height:19px; color:var(--sky-ink); }
+  .btn-sm{ min-height:36px; font-size:13px; padding:0 12px; flex:1; }
+
+  /* ---------- Stat cards ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+    margin-bottom:24px;
+  }
+  .stat-card{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 20px 18px 24px;
+    box-shadow:var(--shadow-sm);
+  }
+  .stat-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--accent, var(--sky)); }
+  .stat-card:nth-child(1){ --accent:var(--sky);   background:linear-gradient(135deg, var(--sky-tint), #fff 72%); }
+  .stat-card:nth-child(2){ --accent:var(--amber); background:linear-gradient(135deg, var(--amber-tint), #fff 72%); }
+  .stat-card:nth-child(3){ --accent:var(--coral); background:linear-gradient(135deg, var(--coral-tint), #fff 72%); }
+  .stat-card:nth-child(4){ --accent:var(--peach); background:linear-gradient(135deg, var(--peach-tint), #fff 72%); }
+  .stat-label{
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--text-faint);
+    margin-bottom:8px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .stat-value{
+    font-family:'Space Grotesk','Noto Sans Thai',sans-serif;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:1.15;
+  }
+  .stat-value.warn{ color:var(--coral-ink); }
+  .stat-sub{ font-size:13px; color:var(--text-dim); margin-top:4px; }
+
+  /* ---------- Table ---------- */
+  .panel{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    overflow-x:auto;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 22px;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, #fff, #FFFAF4);
+  }
+  .panel-title{ font-family:'Space Grotesk','Noto Sans Thai',sans-serif; font-weight:700; font-size:18px; }
+  .panel-sub{ font-size:13px; color:var(--text-faint); margin-top:2px; }
+
+  table{ width:100%; border-collapse:collapse; }
+  thead th{
+    text-align:left;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-faint);
+    padding:12px 14px;
+    background:#FFF6EA;
+    border-bottom:1px solid var(--border);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:14px 14px;
+    border-bottom:1px solid var(--border);
+    font-size:14.5px;
+    vertical-align:middle;
+  }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr{ transition:background .1s ease; }
+  tbody tr:hover{ background:#FFF9F0; }
+
+  .item-name{ font-weight:600; color:var(--text); min-width:140px; }
+  .item-sku{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-faint); margin-top:3px; }
+
+  .cat-tag{
+    display:inline-block;
+    font-size:12.5px;
+    font-weight:500;
+    padding:4px 11px;
+    border-radius:999px;
+    background:var(--peach-tint);
+    border:1px solid #F8D8C4;
+    color:#8A4B1F;
+    white-space:nowrap;
+  }
+
+  .qty-cell{ font-variant-numeric:tabular-nums; font-size:15px; font-weight:600; }
+  .qty-unit{ color:var(--text-faint); font-size:13px; font-weight:400; }
+
+  /* stock level: bar + plain-language label (never colour alone) */
+  .charge-wrap{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .charge-bar{ display:flex; gap:3px; width:72px; flex-shrink:0; }
+  .charge-seg{ height:12px; flex:1; border-radius:4px; background:#F4E8DB; }
+  .charge-seg.fill-ok{ background:var(--sky); }
+  .charge-seg.fill-low{ background:#F2B866; }
+  .charge-seg.fill-crit{ background:var(--coral); }
+  .stock-pill{
+    display:inline-flex; align-items:center;
+    font-size:12.5px; font-weight:600;
+    padding:3px 10px; border-radius:999px;
+    white-space:nowrap;
+  }
+  .stock-pill.ok{ background:var(--sky-tint); color:var(--sky-ink); }
+  .stock-pill.low{ background:var(--amber-tint); color:#8A5A12; }
+  .stock-pill.crit{ background:var(--coral-tint); color:#A03A3A; }
+
+  .price-cell{ font-variant-numeric:tabular-nums; font-size:14.5px; color:var(--text); }
+
+  .row-actions{ display:flex; gap:6px; justify-content:flex-end; align-items:center; }
+  .row-btn{
+    display:inline-flex; align-items:center; gap:5px;
+    min-height:34px; padding:0 12px;
+    border-radius:999px;
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-size:13px; font-weight:600;
+    border:1px solid transparent;
+    cursor:pointer; white-space:nowrap;
+    transition:background .12s ease, transform .08s ease;
+  }
+  .row-btn:active{ transform:scale(0.96); }
+  .row-btn svg{ width:14px; height:14px; }
+  .row-btn-issue{ background:var(--coral-tint); color:#A03A3A; border-color:#F8C4C4; }
+  .row-btn-issue:hover{ background:#FCD6D6; }
+  .row-btn-receive{ background:var(--sky-tint); color:var(--sky-ink); border-color:#BFE0F0; }
+  .row-btn-receive:hover{ background:#D3EAF6; }
+  .icon-btn{
+    width:34px; height:34px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    color:var(--text-faint);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:all .12s ease;
+  }
+  .icon-btn:hover{ background:var(--surface-3); color:var(--text); border-color:var(--border-strong); }
+  .icon-btn[data-action^="delete"]:hover{ background:var(--coral-tint); color:var(--coral-ink); border-color:#F8C4C4; }
+  .icon-btn svg{ width:16px; height:16px; }
+
+  .empty-state{
+    padding:60px 20px;
+    text-align:center;
+    color:var(--text-faint);
+  }
+  .empty-state svg{ width:36px; height:36px; margin-bottom:12px; opacity:.5; }
+  .empty-state p{ font-size:15px; margin-bottom:14px; }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(59,55,72,0.38);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:100;
+    padding:20px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:22px;
+    box-shadow:var(--shadow-md);
+    width:100%; max-width:500px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:26px;
+  }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .modal-title{ font-family:'Space Grotesk','Noto Sans Thai',sans-serif; font-weight:700; font-size:20px; }
+  .modal-close{
+    width:34px; height:34px; border-radius:50%; border:none;
+    background:var(--surface-2); color:var(--text-dim);
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+  }
+  .modal-close:hover{ background:var(--surface-3); }
+  .form-grid{ display:flex; flex-direction:column; gap:16px; }
+  .form-row{ display:flex; gap:12px; }
+  .form-row .field{ flex:1; min-width:0; }
+  .field label{
+    display:block; font-size:13px; color:var(--text-dim);
+    margin-bottom:6px; font-weight:600;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    min-height:42px;
+    background:#fff;
+    border:1px solid var(--border-strong);
+    border-radius:12px;
+    padding:10px 12px;
+    color:var(--text);
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-size:14.5px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(117,189,224,.25);
+  }
+  .field textarea{ resize:vertical; min-height:70px; }
+  .modal-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:22px; gap:10px; }
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#3B3748;
+    color:#fff;
+    padding:12px 22px;
+    border-radius:14px;
+    box-shadow:var(--shadow-md);
+    font-size:14.5px;
+    font-weight:500;
+    opacity:0;
+    transition:opacity .2s ease, transform .2s ease;
+    pointer-events:none;
+    z-index:200;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ---------- Tabs ---------- */
+  .tabs{ display:flex; gap:4px; background:#fff; border:1px solid var(--border-strong); border-radius:14px; padding:4px; }
+  .tab-btn{
+    font-family:'Inter','Noto Sans Thai',sans-serif; font-size:14px; font-weight:600;
+    padding:8px 16px; min-height:34px; border-radius:10px; border:none; background:transparent;
+    color:var(--text-dim); cursor:pointer; transition:all .12s ease;
+  }
+  .tab-btn.active{ background:var(--sky-tint); color:var(--sky-ink); box-shadow:inset 0 0 0 1px #BFE0F0; }
+  .tab-btn:hover:not(.active){ background:var(--peach-tint); color:var(--text); }
+
+  /* ---------- Movement badges ---------- */
+  .move-badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12.5px; font-weight:600;
+    padding:4px 12px; border-radius:999px;
+    white-space:nowrap;
+  }
+  .move-badge.type-issue{ background:var(--coral-tint); color:#A03A3A; }
+  .move-badge.type-receive{ background:var(--sky-tint); color:var(--sky-ink); }
+  .move-badge.type-return{ background:var(--amber-tint); color:#8A5A12; }
+  .move-badge.type-adjustment{ background:var(--peach-tint); color:#8A4B1F; }
+
+  .delta-pos{ color:var(--sky-ink); font-weight:600; font-variant-numeric:tabular-nums; }
+  .delta-neg{ color:var(--coral-ink); font-weight:600; font-variant-numeric:tabular-nums; }
+
+  .log-meta{ color:var(--text-faint); font-size:13px; }
+
+  .field-error{ color:var(--coral-ink); font-size:13px; font-weight:500; margin-top:-6px; display:none; }
+  .field-error.show{ display:block; }
+
+  .view-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:11px 0; border-bottom:1px solid var(--border); }
+  .view-row:last-child{ border-bottom:none; }
+  .view-label{ font-size:13px; color:var(--text-faint); flex-shrink:0; width:140px; }
+  .view-value{ font-size:14.5px; color:var(--text); text-align:right; word-break:break-word; }
+  .edited-tag{ font-size:11.5px; color:var(--text-faint); margin-left:6px; font-style:italic; }
+
+  .stock-hint{ font-size:13px; color:var(--text-faint); margin-top:-6px; }
+  .stock-hint.warn{ color:var(--coral-ink); }
+
+  @media (max-width: 1320px){
+    .panel:not(#logPanel) thead th:nth-child(6),
+    .panel:not(#logPanel) tbody td:nth-child(6){ display:none; }
+  }
+
+  @media (max-width: 880px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; flex-direction:row; align-items:center; overflow-x:auto; padding:12px 14px; gap:14px; border-right:none; border-bottom:1px solid var(--border); }
+    .brand{ flex-shrink:0; width:150px; }
+    .brand-caption{ display:none; }
+    .sidebar-footer{ display:none; }
+    .nav-list{ flex-direction:row; }
+    .nav-item{ white-space:nowrap; background:#fff; border:1px solid var(--border); }
+    .nav-section-label-row{ display:none; }
+    .stats{ grid-template-columns:repeat(2, 1fr); gap:12px; }
+    .stat-card{ padding:14px 12px 14px 18px; }
+    .stat-value{ font-size:22px; }
+    .page-title{ font-size:26px; }
+    .main{ padding:20px 16px 48px; }
+    .search-input{ width:100%; }
+    .search-wrap{ flex:1 1 200px; }
+  }
+
+  :focus-visible{ outline:3px solid rgba(117,189,224,.65); outline-offset:2px; }
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo-card">
+        <img class="brand-logo-img" alt="Solarlution logo" src="data:image/png;base64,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">
+      </div>
+      <div class="brand-caption">SLT Stock</div>
+    </div>
+
+    <div>
+      <div class="nav-section-label-row">
+        <div class="nav-section-label">Categories</div>
+        <button class="manage-cat-btn" id="manageCatBtn">Manage</button>
+      </div>
+      <ul class="nav-list" id="navList"></ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sync-row">
+        <span class="sync-dot"></span>
+        <span id="syncStatus">Loading…</span>
+      </div>
+      <span id="modeFooterNote">Loading…</span>
+      <div class="file-controls">
+        <button class="btn btn-ghost btn-sm" id="importBtn" title="Import data from an old SLT Stock file or a backup">📥 Import</button>
+        <button class="btn btn-ghost btn-sm" id="exportBtn" title="Download a backup of all your data">📤 Backup</button>
+      </div>
+      <input type="file" id="importFileInput" accept=".html,.json,application/json,text/html" style="display:none;">
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="publish-banner" id="publishBanner" style="display:none;">
+      <span>Connecting to the database…</span>
+      <span class="publish-banner-hint"></span>
+    </div>
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">All <span class="accent">Stock</span></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabInventory" data-tab="inventory">Inventory</button>
+          <button class="tab-btn" id="tabLog" data-tab="log">Movement Log</button>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search items or SKU…">
+        </div>
+        <button class="btn btn-ghost btn-icon" id="syncNowBtn" title="Reconnect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="lowStockToggle">Low stock only</button>
+        <button class="btn btn-ghost" id="newTxnBtn">↕ New transaction</button>
+        <button class="btn btn-primary" id="addItemBtn">+ Add item</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total items</div>
+        <div class="stat-value" id="statTotalItems">0</div>
+        <div class="stat-sub" id="statTotalUnits">0 units in stock</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Inventory value</div>
+        <div class="stat-value" id="statValue">฿0</div>
+        <div class="stat-sub">At current unit price</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Low stock</div>
+        <div class="stat-value warn" id="statLow">0</div>
+        <div class="stat-sub">Below reorder threshold</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Categories</div>
+        <div class="stat-value" id="statCats">0</div>
+        <div class="stat-sub">In use</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Inventory</div>
+          <div class="panel-sub" id="panelSub">Showing all items</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Stock level</th>
+            <th>Quantity</th>
+            <th>Unit price</th>
+            <th>Location</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <p>No items match here yet.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">+ Add your first item</button>
+      </div>
+    </div>
+
+    <div class="panel" id="logPanel" style="display:none;">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Movement Log</div>
+          <div class="panel-sub" id="logPanelSub">Every stock movement, most recent first</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Item</th>
+            <th>Type</th>
+            <th>Change</th>
+            <th>Before → After</th>
+            <th>Reference / Reason</th>
+            <th>Recorded by</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <div class="empty-state" id="logEmptyState" style="display:none;">
+        <p>No stock movements recorded yet.</p>
+        <button class="btn btn-primary" id="logEmptyAddBtn">↕ Record a transaction</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Add item</div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="fName">Item name</label>
+        <input type="text" id="fName" placeholder="e.g. MC4 Connector Pair">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fSku">SKU</label>
+          <input type="text" id="fSku" placeholder="e.g. MC4-CP-06">
+        </div>
+        <div class="field">
+          <label for="fCategory">Category</label>
+          <select id="fCategory"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fQty">Quantity</label>
+          <input type="number" id="fQty" min="0" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="fUnit">Unit</label>
+          <input type="text" id="fUnit" placeholder="pcs, m, set…">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fThreshold">Reorder threshold</label>
+          <input type="number" id="fThreshold" min="0" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="fPrice">Unit price (฿)</label>
+          <input type="number" id="fPrice" min="0" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fLocation">Location</label>
+          <input type="text" id="fLocation" placeholder="e.g. Warehouse A, Shelf 3">
+        </div>
+        <div class="field">
+          <label for="fSupplier">Supplier</label>
+          <input type="text" id="fSupplier" placeholder="e.g. HelioParts Co.">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNotes">Notes</label>
+        <textarea id="fNotes" placeholder="Optional notes…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="deleteBtn" style="display:none;">Delete item</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" id="cancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn">Save item</button>
+    </div>
+  </div>
+</div>
+
+<!-- Transaction Modal -->
+<div class="modal-overlay" id="txnOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="txnModalTitle">New stock transaction</div>
+      <button class="modal-close" id="txnModalClose">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="tItem">Item</label>
+        <select id="tItem"></select>
+        <div class="stock-hint" id="tStockHint">Current stock: —</div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="tType">Movement type</label>
+          <select id="tType">
+            <option value="Issue">Issue (stock out)</option>
+            <option value="Receive">Receive (stock in)</option>
+            <option value="Return">Return (stock in)</option>
+            <option value="Adjustment">Adjustment (correction)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tQty" id="tQtyLabel">Quantity</label>
+          <input type="number" id="tQty" min="1" step="1" placeholder="0">
+        </div>
+      </div>
+      <div class="field-error" id="tError">Quantity exceeds available stock.</div>
+      <div class="field">
+        <label for="tReason">Reference / reason</label>
+        <input type="text" id="tReason" placeholder="e.g. Work order #482, damaged in transit…">
+      </div>
+      <div class="field">
+        <label for="tPerson">Recorded by</label>
+        <input type="text" id="tPerson" placeholder="Your name">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="txnDeleteBtn" style="display:none;">Delete record</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" id="txnCancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="txnSaveBtn">Confirm transaction</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Movement Modal -->
+<div class="modal-overlay" id="viewOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Movement details</div>
+      <button class="modal-close" id="viewModalClose">✕</button>
+    </div>
+    <div class="form-grid" id="viewBody"></div>
+    <div class="modal-footer">
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" id="viewCloseBtn">Close</button>
+      <button class="btn btn-primary" id="viewEditBtn">Edit this record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Manager Modal -->
+<div class="modal-overlay" id="catOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Manage categories</div>
+      <button class="modal-close" id="catModalClose">✕</button>
+    </div>
+    <div class="cat-manage-list" id="catManageList"></div>
+    <div class="cat-add-row">
+      <input type="text" id="newCatInput" placeholder="New category name">
+      <button class="btn btn-primary" id="addCatBtn">+ Add</button>
+    </div>
+    <div class="modal-footer">
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" id="catDoneBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const DEFAULT_CATEGORIES = [
+    "Solar Panels",
+    "Inverters",
+    "Charge Controllers",
+    "Batteries",
+    "Mounting Hardware",
+    "Cables & Connectors",
+    "Junction Boxes",
+    "Monitoring Devices",
+    "Miscellaneous"
+  ];
+  const MOVE_TYPES = ["Issue", "Receive", "Return", "Adjustment"];
+
+  // ============================================================
+  // SUPABASE SETUP — do this before deploying
+  // ============================================================
+  // 1. Create a free project at https://supabase.com/dashboard
+  // 2. Open the SQL Editor in that project, paste in the contents of
+  //    supabase-schema.sql (included alongside this file), and run it.
+  //    This creates the tables, security policies, and realtime setup.
+  // 3. Go to Project Settings → API and copy:
+  //      - "Project URL"        → paste into SUPABASE_URL below
+  //      - "anon public" key    → paste into SUPABASE_ANON_KEY below
+  // 4. Save this file. That's it — open it in a browser and it connects.
+  //
+  // The anon key is MEANT to be public and shipped in client-side code
+  // like this — it's safe as long as the Row Level Security policies from
+  // supabase-schema.sql are in place (they restrict what that key can do).
+  // ============================================================
+  const SUPABASE_URL = "https://rysymypmxkiiptvjdnta.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5c3lteXBteGtpaXB0dmpkbnRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTIxNzQsImV4cCI6MjEwMDI2ODE3NH0.ePy6P7-OZ5JDYFC2EKNim0vC5PSYMitHENGV6VCn1-k";
+  const SUPABASE_READY = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
+  const db = SUPABASE_READY ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  let connectionState = 'connecting'; // 'connecting' | 'online' | 'offline' | 'unconfigured'
+  let lastLoadError = '';
+  let realtimeChannel = null;
+
+  let items = [];
+  let movements = [];
+  let categories = [];
+  let activeCategory = "All";
+  let activeTab = "inventory";
+  let lowStockOnly = false;
+  let searchTerm = "";
+  let editingId = null;
+  let editingMovementId = null;
+  let txnPresetItemId = null;
+
+  const seedData = () => ([
+    { id: cryptoId(), name: "Monocrystalline Panel 400W", sku: "PNL-MC-400", category: "Solar Panels", qty: 18, unit: "pcs", threshold: 10, price: 6800.00, location: "Warehouse A · Rack 1", supplier: "HelioSource", notes: "" },
+    { id: cryptoId(), name: "Hybrid Inverter 5kW", sku: "INV-HY-5K", category: "Inverters", qty: 4, unit: "pcs", threshold: 5, price: 22500.00, location: "Warehouse A · Rack 4", supplier: "VoltCore", notes: "" },
+    { id: cryptoId(), name: "MPPT Charge Controller 60A", sku: "CC-MPPT-60", category: "Charge Controllers", qty: 12, unit: "pcs", threshold: 8, price: 3400.00, location: "Warehouse B · Bin 2", supplier: "SunTrack", notes: "" },
+    { id: cryptoId(), name: "LiFePO4 Battery 100Ah", sku: "BAT-LFP-100", category: "Batteries", qty: 6, unit: "pcs", threshold: 6, price: 14500.00, location: "Warehouse B · Bin 5", supplier: "CellWorks", notes: "" },
+    { id: cryptoId(), name: "MC4 Connector Pair", sku: "MC4-CP-06", category: "Cables & Connectors", qty: 240, unit: "pairs", threshold: 100, price: 45.00, location: "Warehouse A · Drawer 3", supplier: "HelioParts Co.", notes: "" },
+    { id: cryptoId(), name: "Solar DC Cable 4mm² (Red)", sku: "CBL-DC4-R", category: "Cables & Connectors", qty: 85, unit: "m", threshold: 50, price: 32.00, location: "Warehouse A · Drawer 4", supplier: "HelioParts Co.", notes: "" },
+    { id: cryptoId(), name: "Tilt-Adjustable Roof Mount", sku: "MNT-TILT-01", category: "Mounting Hardware", qty: 22, unit: "sets", threshold: 15, price: 1200.00, location: "Warehouse A · Rack 2", supplier: "FrameWorks", notes: "" },
+    { id: cryptoId(), name: "Ground Mount Rail 2.4m", sku: "MNT-RAIL-24", category: "Mounting Hardware", qty: 9, unit: "pcs", threshold: 12, price: 980.00, location: "Warehouse A · Rack 3", supplier: "FrameWorks", notes: "Reorder soon" },
+    { id: cryptoId(), name: "PV Junction Box (IP68)", sku: "JB-IP68-01", category: "Junction Boxes", qty: 30, unit: "pcs", threshold: 15, price: 240.00, location: "Warehouse B · Bin 1", supplier: "SealTech", notes: "" },
+    { id: cryptoId(), name: "WiFi Solar Monitor Dongle", sku: "MON-WIFI-02", category: "Monitoring Devices", qty: 3, unit: "pcs", threshold: 5, price: 1650.00, location: "Warehouse B · Bin 7", supplier: "GridEye", notes: "" },
+    { id: cryptoId(), name: "Cable Ties UV-Resistant (100pk)", sku: "MISC-TIE-100", category: "Miscellaneous", qty: 40, unit: "packs", threshold: 20, price: 145.00, location: "Warehouse A · Drawer 6", supplier: "HelioParts Co.", notes: "" }
+  ]);
+
+  function cryptoId(){
+    return 'itm_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  }
+
+  function fmtMoney(n){
+    return '฿' + Number(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(()=> t.classList.remove('show'), 2400);
+  }
+
+  // ---------- Row <-> app-model mapping ----------
+  function rowToItem(r){
+    return { id: r.id, name: r.name, sku: r.sku || '', category: r.category, qty: Number(r.qty)||0, unit: r.unit || 'pcs', threshold: Number(r.threshold)||0, price: Number(r.price)||0, location: r.location || '', supplier: r.supplier || '', notes: r.notes || '' };
+  }
+  function itemToRow(i){
+    return { id: i.id, name: i.name, sku: i.sku, category: i.category, qty: i.qty, unit: i.unit, threshold: i.threshold, price: i.price, location: i.location, supplier: i.supplier, notes: i.notes, updated_at: new Date().toISOString() };
+  }
+  function rowToMovement(r){
+    return { id: r.id, itemId: r.item_id, itemName: r.item_name, sku: r.sku || '', unit: r.unit || '', type: r.type, before: Number(r.before), after: Number(r.after), reason: r.reason || '', person: r.person || '', timestamp: r.timestamp, editedAt: r.edited_at || null };
+  }
+  function movementToRow(m){
+    return { id: m.id, item_id: m.itemId, item_name: m.itemName, sku: m.sku, unit: m.unit, type: m.type, before: m.before, after: m.after, reason: m.reason, person: m.person, timestamp: m.timestamp, edited_at: m.editedAt || null };
+  }
+
+  // ---------- Load + realtime sync ----------
+  async function loadData(){
+    if (!SUPABASE_READY){
+      connectionState = 'unconfigured';
+      items = seedData();
+      movements = [];
+      categories = DEFAULT_CATEGORIES.slice();
+      render();
+      updateConnectionUI();
+      return;
+    }
+
+    try{
+      const [{ data: catRows, error: catErr }, { data: itemRows, error: itemErr }, { data: moveRows, error: moveErr }] = await Promise.all([
+        db.from('categories').select('*').order('sort_order', { ascending: true }),
+        db.from('items').select('*').order('name', { ascending: true }),
+        db.from('movements').select('*').order('timestamp', { ascending: false })
+      ]);
+      if (catErr || itemErr || moveErr) throw (catErr || itemErr || moveErr);
+
+      categories = (catRows || []).map(r => r.name);
+      items = (itemRows || []).map(rowToItem);
+      movements = (moveRows || []).map(rowToMovement);
+
+      // first-ever run against a brand new empty project — seed it once
+      if (categories.length === 0 && items.length === 0){
+        await seedDatabase();
+      }
+
+      connectionState = 'online';
+      render();
+      updateConnectionUI();
+      subscribeRealtime();
+    }catch(e){
+      console.error('Supabase load failed', e);
+      lastLoadError = [e && e.code, e && (e.message || e.details || e.hint)].filter(Boolean).join(' — ') || String(e);
+      connectionState = 'offline';
+      items = seedData();
+      movements = [];
+      categories = DEFAULT_CATEGORIES.slice();
+      render();
+      updateConnectionUI();
+    }
+  }
+
+  async function seedDatabase(){
+    const catRows = DEFAULT_CATEGORIES.map((name, idx) => ({ name, sort_order: idx }));
+    await db.from('categories').insert(catRows);
+    const seedItems = seedData();
+    await db.from('items').insert(seedItems.map(itemToRow));
+    categories = DEFAULT_CATEGORIES.slice();
+    items = seedItems;
+  }
+
+  function subscribeRealtime(){
+    if (!db || realtimeChannel) return;
+    realtimeChannel = db.channel('sltstock-all-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'items' }, handleItemChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'movements' }, handleMovementChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, handleCategoryChange)
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED'){ connectionState = 'online'; }
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED'){ connectionState = 'offline'; }
+        updateConnectionUI();
+      });
+  }
+
+  function handleItemChange(payload){
+    if (isModalOpen()) { pendingRerender = true; }
+    if (payload.eventType === 'INSERT'){
+      if (!items.some(i => i.id === payload.new.id)) items.push(rowToItem(payload.new));
+    } else if (payload.eventType === 'UPDATE'){
+      const idx = items.findIndex(i => i.id === payload.new.id);
+      if (idx > -1) items[idx] = rowToItem(payload.new); else items.push(rowToItem(payload.new));
+    } else if (payload.eventType === 'DELETE'){
+      items = items.filter(i => i.id !== payload.old.id);
+    }
+    if (!isModalOpen()) render();
+  }
+
+  function handleMovementChange(payload){
+    if (payload.eventType === 'INSERT'){
+      if (!movements.some(m => m.id === payload.new.id)) movements.push(rowToMovement(payload.new));
+    } else if (payload.eventType === 'UPDATE'){
+      const idx = movements.findIndex(m => m.id === payload.new.id);
+      if (idx > -1) movements[idx] = rowToMovement(payload.new); else movements.push(rowToMovement(payload.new));
+    } else if (payload.eventType === 'DELETE'){
+      movements = movements.filter(m => m.id !== payload.old.id);
+    }
+    if (!isModalOpen()) render();
+  }
+
+  function refreshCategoryManagerIfOpenAndIdle(){
+    const modalOpen = document.getElementById('catOverlay').classList.contains('open');
+    const typing = document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.closest('#catOverlay');
+    if (modalOpen && !typing) renderCategoryManager();
+  }
+
+  function handleCategoryChange(payload){
+    if (payload.eventType === 'DELETE'){
+      categories = categories.filter(c => c !== payload.old.name);
+      refreshCategoryManagerIfOpenAndIdle();
+      if (!isModalOpen()) render(); else pendingRerender = true;
+    } else {
+      // re-derive full ordered list is simplest & always correct after inserts/renames/reorders
+      db.from('categories').select('*').order('sort_order', { ascending: true }).then(({ data }) => {
+        if (data) categories = data.map(r => r.name);
+        refreshCategoryManagerIfOpenAndIdle();
+        if (!isModalOpen()) render(); else pendingRerender = true;
+      });
+    }
+  }
+
+  let pendingRerender = false;
+
+  function updateConnectionUI(){
+    const el = document.getElementById('syncStatus');
+    const dot = document.querySelector('.sync-dot');
+    const footerNote = document.getElementById('modeFooterNote');
+    const banner = document.getElementById('publishBanner');
+
+    const labels = {
+      connecting: ['Connecting…', 'var(--gold)'],
+      online: ['Live — synced via Supabase', 'var(--teal)'],
+      offline: ['Offline — using local sample data', 'var(--red)'],
+      unconfigured: ['Not connected to Supabase', 'var(--red)']
+    };
+    const [text, color] = labels[connectionState] || labels.connecting;
+    if (el) el.textContent = text;
+    if (dot) dot.style.background = color;
+
+    if (footerNote){
+      footerNote.textContent = connectionState === 'online'
+        ? 'Connected to Supabase — every change is saved instantly and pushed to everyone else with this link in real time.'
+        : connectionState === 'unconfigured'
+          ? 'Add your Supabase URL and anon key in the script to connect this app to a live, shared database.'
+          : 'Working from local sample data only — changes here won\'t be saved or shared until Supabase is connected.';
+    }
+
+    if (banner){
+      if (connectionState === 'online'){
+        banner.style.display = 'none';
+      } else {
+        banner.style.display = 'flex';
+        const textEl = banner.querySelector('span');
+        const hintEl = banner.querySelector('.publish-banner-hint');
+        if (connectionState === 'unconfigured'){
+          if (textEl) textEl.textContent = '⚠ Supabase isn\'t configured yet — nothing will be saved.';
+          if (hintEl) hintEl.textContent = 'Set SUPABASE_URL and SUPABASE_ANON_KEY near the top of the script, using the values from your Supabase project\'s API settings.';
+        } else {
+          if (textEl) textEl.textContent = '⚠ Can\'t reach Supabase right now — working offline with sample data.';
+          if (hintEl){
+            const missingTables = /PGRST205|42P01|schema cache|does not exist|Could not find the table/i.test(lastLoadError);
+            hintEl.textContent = (missingTables
+              ? 'The database tables don\'t exist yet — open Supabase → SQL Editor, paste in supabase-schema.sql and click Run, then refresh. '
+              : 'Check your internet connection and that the Supabase project is active, then refresh. ')
+              + (lastLoadError ? '(Error: ' + lastLoadError + ')' : '');
+          }
+        }
+      }
+    }
+  }
+
+  let isModalOpen = () => document.getElementById('modalOverlay').classList.contains('open')
+    || document.getElementById('txnOverlay').classList.contains('open')
+    || document.getElementById('viewOverlay').classList.contains('open')
+    || document.getElementById('catOverlay').classList.contains('open');
+
+  function buildNav(){
+    const navList = document.getElementById('navList');
+    const counts = { All: items.length };
+    categories.forEach(c => counts[c] = items.filter(i => i.category === c).length);
+
+    const allEntries = ["All", ...categories];
+    navList.innerHTML = allEntries.map(cat => `
+      <li class="nav-item ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
+        <div class="nav-item-left"><span class="dot"></span><span class="label">${escapeHtml(cat)}</span></div>
+        <span class="nav-count">${counts[cat] || 0}</span>
+      </li>
+    `).join('');
+
+    navList.querySelectorAll('.nav-item').forEach(el => {
+      el.addEventListener('click', () => {
+        activeCategory = el.getAttribute('data-cat');
+        activeTab = 'inventory';
+        render();
+      });
+    });
+  }
+
+  function switchTab(tab){
+    activeTab = tab;
+    document.getElementById('tabInventory').classList.toggle('active', tab === 'inventory');
+    document.getElementById('tabLog').classList.toggle('active', tab === 'log');
+    document.getElementById('lowStockToggle').style.display = tab === 'inventory' ? 'inline-flex' : 'none';
+    document.getElementById('addItemBtn').style.display = tab === 'inventory' ? 'inline-flex' : 'none';
+    render();
+  }
+
+  // ---------- Category Manager ----------
+  function categoryItemCount(name){
+    return items.filter(i => i.category === name).length;
+  }
+
+  function openCategoryManager(){
+    renderCategoryManager();
+    document.getElementById('catOverlay').classList.add('open');
+  }
+
+  function closeCategoryManager(){
+    document.getElementById('catOverlay').classList.remove('open');
+    if (pendingRerender){ pendingRerender = false; render(); }
+  }
+
+  function renderCategoryManager(){
+    const list = document.getElementById('catManageList');
+    list.innerHTML = categories.map((c, idx) => {
+      const count = categoryItemCount(c);
+      return `
+      <div class="cat-manage-row" data-cat="${escapeHtml(c)}" draggable="true">
+        <span class="cat-drag-handle" title="Drag to reorder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg>
+        </span>
+        <div class="cat-reorder-btns">
+          <button class="cat-reorder-btn" data-action="move-up" title="Move up" ${idx === 0 ? 'disabled' : ''}>▲</button>
+          <button class="cat-reorder-btn" data-action="move-down" title="Move down" ${idx === categories.length - 1 ? 'disabled' : ''}>▼</button>
+        </div>
+        <input type="text" class="cat-rename-input" value="${escapeHtml(c)}" data-original="${escapeHtml(c)}">
+        <span class="cat-manage-count">${count} item${count === 1 ? '' : 's'}</span>
+        <button class="icon-btn" data-action="delete-cat" title="Delete category">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.cat-rename-input').forEach(input => {
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+      input.addEventListener('blur', () => renameCategory(input.dataset.original, input.value.trim()));
+    });
+    list.querySelectorAll('[data-action="delete-cat"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.cat-manage-row');
+        if (row) startDeleteCategory(row.dataset.cat);
+      });
+    });
+    list.querySelectorAll('[data-action="move-up"]').forEach(btn => {
+      btn.addEventListener('click', () => moveCategory(btn.closest('.cat-manage-row').dataset.cat, -1));
+    });
+    list.querySelectorAll('[data-action="move-down"]').forEach(btn => {
+      btn.addEventListener('click', () => moveCategory(btn.closest('.cat-manage-row').dataset.cat, 1));
+    });
+
+    let dragName = null;
+    list.querySelectorAll('.cat-manage-row').forEach(row => {
+      row.addEventListener('dragstart', () => { dragName = row.dataset.cat; row.classList.add('dragging'); });
+      row.addEventListener('dragend', () => { row.classList.remove('dragging'); dragName = null; });
+      row.addEventListener('dragover', e => e.preventDefault());
+      row.addEventListener('drop', e => {
+        e.preventDefault();
+        const targetName = row.dataset.cat;
+        if (!dragName || dragName === targetName) return;
+        reorderCategory(dragName, targetName);
+      });
+    });
+  }
+
+  async function persistCategoryOrder(orderedNames){
+    if (!db) return;
+    await Promise.all(orderedNames.map((name, idx) =>
+      db.from('categories').update({ sort_order: idx }).eq('name', name)
+    ));
+  }
+
+  async function moveCategory(name, delta){
+    const idx = categories.indexOf(name);
+    const newIdx = idx + delta;
+    if (idx < 0 || newIdx < 0 || newIdx >= categories.length) return;
+    const arr = categories.slice();
+    [arr[idx], arr[newIdx]] = [arr[newIdx], arr[idx]];
+    categories = arr;
+    renderCategoryManager();
+    render();
+    await persistCategoryOrder(arr);
+  }
+
+  async function reorderCategory(draggedName, targetName){
+    const arr = categories.filter(c => c !== draggedName);
+    const targetIdx = arr.indexOf(targetName);
+    arr.splice(targetIdx, 0, draggedName);
+    categories = arr;
+    renderCategoryManager();
+    render();
+    await persistCategoryOrder(arr);
+  }
+
+  async function renameCategory(oldName, newName){
+    if (!newName || newName === oldName){ renderCategoryManager(); return; }
+    if (categories.some(c => c.toLowerCase() === newName.toLowerCase() && c !== oldName)){
+      showToast('A category with that name already exists');
+      renderCategoryManager();
+      return;
+    }
+    if (activeCategory === oldName) activeCategory = newName;
+    if (db){
+      // items.category has an ON UPDATE CASCADE foreign key to categories.name,
+      // so renaming here updates every item that referenced it automatically.
+      const { error } = await db.from('categories').update({ name: newName }).eq('name', oldName);
+      if (error){ showToast('Could not rename — try again'); renderCategoryManager(); return; }
+    } else {
+      categories = categories.map(c => c === oldName ? newName : c);
+      items.forEach(i => { if (i.category === oldName) i.category = newName; });
+    }
+    showToast(`Renamed to "${newName}"`);
+  }
+
+  function startDeleteCategory(name){
+    if (categories.length <= 1){ showToast('You need at least one category'); return; }
+    const count = categoryItemCount(name);
+    if (count === 0){
+      if (confirm(`Delete empty category "${name}"?`)) finalizeDeleteCategory(name, null);
+      return;
+    }
+    const rows = document.querySelectorAll('.cat-manage-row');
+    let row = null;
+    rows.forEach(r => { if (r.dataset.cat === name) row = r; });
+    if (!row) return;
+    const others = categories.filter(c => c !== name);
+    row.innerHTML = `
+      <div class="cat-reassign">
+        <span>Move ${count} item${count === 1 ? '' : 's'} to:</span>
+        <select class="cat-reassign-select">${others.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}</select>
+        <button class="btn btn-ghost btn-sm cat-reassign-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger btn-sm cat-reassign-confirm" type="button">Delete &amp; move</button>
+      </div>`;
+    row.querySelector('.cat-reassign-cancel').addEventListener('click', renderCategoryManager);
+    row.querySelector('.cat-reassign-confirm').addEventListener('click', () => {
+      const target = row.querySelector('.cat-reassign-select').value;
+      finalizeDeleteCategory(name, target);
+    });
+  }
+
+  async function finalizeDeleteCategory(name, target){
+    if (activeCategory === name) activeCategory = 'All';
+    if (db){
+      if (target){
+        const { error: reassignErr } = await db.from('items').update({ category: target }).eq('category', name);
+        if (reassignErr){ showToast('Could not move those items — category not deleted'); return; }
+      }
+      const { error } = await db.from('categories').delete().eq('name', name);
+      if (error){ showToast('Could not delete — it may still have items in it'); renderCategoryManager(); return; }
+    } else {
+      if (target) items.forEach(i => { if (i.category === name) i.category = target; });
+      categories = categories.filter(c => c !== name);
+    }
+    renderCategoryManager();
+    render();
+    showToast(`Deleted "${name}"`);
+  }
+
+  async function addCategory(){
+    const input = document.getElementById('newCatInput');
+    const name = input.value.trim();
+    if (!name) return;
+    if (categories.some(c => c.toLowerCase() === name.toLowerCase())){
+      showToast('That category already exists');
+      return;
+    }
+    input.value = '';
+    if (db){
+      const { error } = await db.from('categories').insert({ name, sort_order: categories.length });
+      if (error){ showToast('Could not add that category'); return; }
+    } else {
+      categories.push(name);
+      renderCategoryManager();
+      render();
+    }
+    showToast(`Added "${name}"`);
+  }
+
+  document.getElementById('manageCatBtn').addEventListener('click', openCategoryManager);
+  document.getElementById('catModalClose').addEventListener('click', closeCategoryManager);
+  document.getElementById('catDoneBtn').addEventListener('click', closeCategoryManager);
+  document.getElementById('addCatBtn').addEventListener('click', addCategory);
+  document.getElementById('newCatInput').addEventListener('keydown', e => { if (e.key === 'Enter') addCategory(); });
+  document.getElementById('catOverlay').addEventListener('click', e => { if (e.target.id === 'catOverlay') closeCategoryManager(); });
+
+  // ---------- Backup / Import ----------
+  function exportBackup(){
+    const payload = JSON.stringify({ items, movements, categories, exportedAt: new Date().toISOString() }, null, 2);
+    const blob = new Blob([payload], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sltstock-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Backup downloaded');
+  }
+
+  function chunk(arr, n){
+    const out = [];
+    for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+    return out;
+  }
+
+  // Reads data saved by any earlier version of this app (an .html file that
+  // carries its data inside <script id="app-data">, or a .json backup) and
+  // copies it into Supabase.
+  async function importFromFile(file){
+    if (!file) return;
+    if (!db || connectionState !== 'online'){
+      showToast('Connect to Supabase first (no red banner), then import');
+      return;
+    }
+    let text;
+    try{ text = await file.text(); }catch(e){ showToast('Could not read that file'); return; }
+
+    let data = null;
+    try{
+      const trimmed = text.trim();
+      if (trimmed.startsWith('{')){
+        data = JSON.parse(trimmed);
+      } else {
+        const m = text.match(/<script id="app-data" type="application\/json">([\s\S]*?)<\/script>/);
+        if (m && m[1].trim() && m[1].trim() !== 'null') data = JSON.parse(m[1].trim());
+      }
+    }catch(e){ data = null; }
+    if (!data || !Array.isArray(data.items) || data.items.length === 0){
+      showToast('No saved SLT Stock data found in that file');
+      return;
+    }
+
+    // normalise what we read
+    const catNames = [];
+    (Array.isArray(data.categories) ? data.categories : []).forEach(c => {
+      const n = String(c || '').trim();
+      if (n && !catNames.includes(n)) catNames.push(n);
+    });
+    const fallbackCat = catNames[0] || categories[0] || 'Miscellaneous';
+    const impItems = data.items.filter(i => i && String(i.name || '').trim()).map(i => {
+      const row = rowToItem({ ...i });
+      row.id = i.id || cryptoId();
+      row.category = String(i.category || '').trim() || fallbackCat;
+      if (!catNames.includes(row.category)) catNames.push(row.category);
+      return row;
+    });
+    const impIds = new Set(impItems.map(i => i.id));
+    const knownIds = new Set(items.map(i => i.id));
+    const impMoves = (Array.isArray(data.movements) ? data.movements : []).filter(m => m && m.id).map(m => {
+      const mv = rowToMovement({
+        id: m.id, item_id: m.itemId, item_name: m.itemName, sku: m.sku, unit: m.unit,
+        type: MOVE_TYPES.includes(m.type) ? m.type : 'Adjustment',
+        before: m.before, after: m.after, reason: m.reason, person: m.person,
+        timestamp: m.timestamp || new Date().toISOString(), edited_at: m.editedAt
+      });
+      if (!impIds.has(mv.itemId) && !knownIds.has(mv.itemId)) mv.itemId = null;
+      return mv;
+    });
+    const newCats = catNames.filter(n => !categories.includes(n));
+
+    if (!confirm(`Import ${impItems.length} items, ${impMoves.length} movement records and ${newCats.length} new categories from "${file.name}"?\n\nItems with the same ID are overwritten. Nothing else is changed.`)) return;
+
+    try{
+      if (newCats.length){
+        const { error } = await db.from('categories').insert(newCats.map((name, idx) => ({ name, sort_order: categories.length + idx })));
+        if (error) throw error;
+      }
+      for (const part of chunk(impItems.map(itemToRow), 200)){
+        const { error } = await db.from('items').upsert(part);
+        if (error) throw error;
+      }
+      for (const part of chunk(impMoves.map(movementToRow), 200)){
+        const { error } = await db.from('movements').upsert(part);
+        if (error) throw error;
+      }
+    }catch(e){
+      console.error('Import failed', e);
+      showToast('Import stopped: ' + (e.message || 'database error'));
+      return;
+    }
+
+    // the sample items the app adds to a brand-new empty database are usually unwanted once real data arrives
+    const others = items.filter(i => !impIds.has(i.id));
+    if (others.length && confirm(`The database also contains ${others.length} other item(s) (most likely the built-in sample items).\n\nDelete them so only your imported data remains?`)){
+      const { error } = await db.from('items').delete().in('id', others.map(i => i.id));
+      if (error) showToast('Imported, but could not remove the other items');
+    }
+
+    await loadData();
+    showToast(`Imported ${impItems.length} items and ${impMoves.length} movement records`);
+  }
+
+  document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
+  document.getElementById('importFileInput').addEventListener('change', e => { importFromFile(e.target.files[0]); e.target.value = ''; });
+  document.getElementById('exportBtn').addEventListener('click', exportBackup);
+
+
+  function chargeSegments(qty, threshold){
+    // ratio relative to threshold*2 as a "full" reference, capped
+    const ref = threshold > 0 ? threshold * 2 : Math.max(qty, 1);
+    const ratio = Math.max(0, Math.min(1, qty / ref));
+    const segCount = 5;
+    const filled = Math.round(ratio * segCount);
+    let level = 'ok';
+    if (qty <= threshold) level = 'crit';
+    else if (qty <= threshold * 1.5) level = 'low';
+    let html = '';
+    for (let i=0;i<segCount;i++){
+      const cls = i < filled ? (level === 'crit' ? 'fill-crit' : level === 'low' ? 'fill-low' : 'fill-ok') : '';
+      html += `<div class="charge-seg ${cls}"></div>`;
+    }
+    const label = level === 'crit' ? (qty <= 0 ? 'Out of stock' : 'Reorder now') : level === 'low' ? 'Getting low' : 'In stock';
+    return { html, pct: Math.round(ratio*100), level, label };
+  }
+
+  function getFiltered(){
+    return items.filter(i => {
+      if (activeCategory !== 'All' && i.category !== activeCategory) return false;
+      if (lowStockOnly && i.qty > i.threshold) return false;
+      if (searchTerm){
+        const s = searchTerm.toLowerCase();
+        if (!i.name.toLowerCase().includes(s) && !i.sku.toLowerCase().includes(s)) return false;
+      }
+      return true;
+    });
+  }
+
+  function render(){
+    buildNav();
+
+    const invPanel = document.querySelector('.panel:not(#logPanel)');
+    const logPanel = document.getElementById('logPanel');
+    const searchInput = document.getElementById('searchInput');
+
+    if (activeTab === 'inventory'){
+      invPanel.style.display = '';
+      logPanel.style.display = 'none';
+      searchInput.placeholder = 'Search items or SKU…';
+      document.getElementById('pageTitle').innerHTML = activeCategory === 'All'
+        ? 'All <span class="accent">Stock</span>'
+        : `${escapeHtml(activeCategory)}`;
+      renderInventory();
+    } else {
+      invPanel.style.display = 'none';
+      logPanel.style.display = '';
+      searchInput.placeholder = 'Search movement log…';
+      document.getElementById('pageTitle').innerHTML = 'Movement <span class="accent">Log</span>';
+      renderLog();
+    }
+
+    // stats (always computed over full item set)
+    document.getElementById('statTotalItems').textContent = items.length;
+    document.getElementById('statTotalUnits').textContent = items.reduce((a,i)=>a+Number(i.qty||0),0).toLocaleString() + ' units in stock';
+    document.getElementById('statValue').textContent = fmtMoney(items.reduce((a,i)=>a + Number(i.qty||0)*Number(i.price||0), 0));
+    document.getElementById('statLow').textContent = items.filter(i => i.qty <= i.threshold).length;
+    document.getElementById('statCats').textContent = new Set(items.map(i=>i.category)).size;
+  }
+
+  function renderInventory(){
+    const filtered = getFiltered();
+    const tbody = document.getElementById('tableBody');
+    const empty = document.getElementById('emptyState');
+    document.getElementById('panelSub').textContent = `Showing ${filtered.length} of ${items.length} items`;
+
+    if (filtered.length === 0){
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      tbody.innerHTML = filtered.map(i => {
+        const ch = chargeSegments(i.qty, i.threshold);
+        return `
+        <tr data-id="${i.id}">
+          <td>
+            <div class="item-name">${escapeHtml(i.name)}</div>
+            <div class="item-sku">${escapeHtml(i.sku || '—')}</div>
+          </td>
+          <td><span class="cat-tag">${escapeHtml(i.category)}</span></td>
+          <td>
+            <div class="charge-wrap">
+              <div class="charge-bar">${ch.html}</div>
+              <span class="stock-pill ${ch.level}">${ch.label}</span>
+            </div>
+          </td>
+          <td>
+            <div class="qty-cell">
+              <span style="display:inline-block;min-width:34px;">${i.qty}</span>
+              <span class="qty-unit">${escapeHtml(i.unit || '')}</span>
+            </div>
+          </td>
+          <td class="price-cell">${fmtMoney(i.price || 0)}</td>
+          <td style="color:var(--text-dim); font-size:12.5px;">${escapeHtml(i.location || '—')}</td>
+          <td>
+            <div class="row-actions">
+              <button class="row-btn row-btn-issue" data-action="issue" data-id="${i.id}" title="Issue stock (take out)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>Issue
+              </button>
+              <button class="row-btn row-btn-receive" data-action="receive" data-id="${i.id}" title="Receive stock (add in)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Receive
+              </button>
+              <button class="icon-btn" data-action="edit" data-id="${i.id}" title="Edit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+              <button class="icon-btn" data-action="delete" data-id="${i.id}" title="Delete">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+    attachRowEvents();
+  }
+
+  function getFilteredMovements(){
+    const sorted = [...movements].sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+    if (!searchTerm) return sorted;
+    const s = searchTerm.toLowerCase();
+    return sorted.filter(m =>
+      (m.itemName||'').toLowerCase().includes(s) ||
+      (m.sku||'').toLowerCase().includes(s) ||
+      (m.type||'').toLowerCase().includes(s) ||
+      (m.reason||'').toLowerCase().includes(s) ||
+      (m.person||'').toLowerCase().includes(s)
+    );
+  }
+
+  function fmtTimestamp(ts){
+    const d = new Date(ts);
+    return d.toLocaleString(undefined, { month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }
+
+  function renderLog(){
+    const filtered = getFilteredMovements();
+    const tbody = document.getElementById('logBody');
+    const empty = document.getElementById('logEmptyState');
+    document.getElementById('logPanelSub').textContent = `${filtered.length} of ${movements.length} movements`;
+
+    if (filtered.length === 0){
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      tbody.innerHTML = filtered.map(m => {
+        const delta = m.after - m.before;
+        const deltaClass = delta >= 0 ? 'delta-pos' : 'delta-neg';
+        const deltaLabel = (delta >= 0 ? '+' : '') + delta;
+        const badgeClass = 'type-' + m.type.toLowerCase();
+        const editedTag = m.editedAt ? '<span class="edited-tag">(edited)</span>' : '';
+        return `
+        <tr>
+          <td class="log-meta">${fmtTimestamp(m.timestamp)}${editedTag}</td>
+          <td>
+            <div class="item-name" style="font-size:13px;">${escapeHtml(m.itemName)}</div>
+            <div class="item-sku">${escapeHtml(m.sku || '—')}</div>
+          </td>
+          <td><span class="move-badge ${badgeClass}">${escapeHtml(m.type)}</span></td>
+          <td class="${deltaClass}">${deltaLabel} ${escapeHtml(m.unit || '')}</td>
+          <td class="qty-cell" style="color:var(--text-dim);">${m.before} → ${m.after}</td>
+          <td style="font-size:12.5px; color:var(--text-dim);">${escapeHtml(m.reason || '—')}</td>
+          <td style="font-size:12.5px; color:var(--text-dim);">${escapeHtml(m.person || '—')}</td>
+          <td>
+            <div class="row-actions">
+              <button class="icon-btn" data-action="view-move" data-id="${m.id}" title="View details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="icon-btn" data-action="edit-move" data-id="${m.id}" title="Edit record">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+              <button class="icon-btn" data-action="delete-move" data-id="${m.id}" title="Delete record">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+    attachLogRowEvents();
+  }
+
+  function escapeHtml(s){
+    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function attachRowEvents(){
+    document.querySelectorAll('[data-action="issue"]').forEach(b => b.addEventListener('click', () => openTxnModal(b.dataset.id, 'Issue')));
+    document.querySelectorAll('[data-action="receive"]').forEach(b => b.addEventListener('click', () => openTxnModal(b.dataset.id, 'Receive')));
+    document.querySelectorAll('[data-action="edit"]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.id)));
+    document.querySelectorAll('[data-action="delete"]').forEach(b => b.addEventListener('click', () => confirmDelete(b.dataset.id)));
+  }
+
+  function attachLogRowEvents(){
+    document.querySelectorAll('[data-action="view-move"]').forEach(b => b.addEventListener('click', () => openViewModal(b.dataset.id)));
+    document.querySelectorAll('[data-action="edit-move"]').forEach(b => b.addEventListener('click', () => openEditTxnModal(b.dataset.id)));
+    document.querySelectorAll('[data-action="delete-move"]').forEach(b => b.addEventListener('click', () => confirmDeleteMovement(b.dataset.id)));
+  }
+
+  async function confirmDelete(id){
+    const it = items.find(i => i.id === id);
+    if (!it) return;
+    if (!confirm(`Delete "${it.name}"? This can't be undone.`)) return;
+    if (db){
+      const { error } = await db.from('items').delete().eq('id', id);
+      if (error){ showToast('Could not delete item'); return; }
+    } else {
+      items = items.filter(i => i.id !== id);
+      render();
+    }
+    showToast('Item deleted');
+  }
+
+  // ---------- Modal ----------
+  const overlay = document.getElementById('modalOverlay');
+  const catSelect = document.getElementById('fCategory');
+  function refreshCategorySelect(selected){
+    const keep = selected !== undefined ? selected : catSelect.value;
+    catSelect.innerHTML = categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    if (keep && categories.includes(keep)) catSelect.value = keep;
+  }
+
+  function openModal(id){
+    editingId = id || null;
+    const isEdit = !!id;
+    document.getElementById('modalTitle').textContent = isEdit ? 'Edit item' : 'Add item';
+    document.getElementById('deleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
+    refreshCategorySelect();
+
+    if (isEdit){
+      const it = items.find(i => i.id === id);
+      document.getElementById('fName').value = it.name || '';
+      document.getElementById('fSku').value = it.sku || '';
+      document.getElementById('fCategory').value = it.category || categories[0];
+      document.getElementById('fQty').value = it.qty ?? 0;
+      document.getElementById('fUnit').value = it.unit || '';
+      document.getElementById('fThreshold').value = it.threshold ?? 0;
+      document.getElementById('fPrice').value = it.price ?? 0;
+      document.getElementById('fLocation').value = it.location || '';
+      document.getElementById('fSupplier').value = it.supplier || '';
+      document.getElementById('fNotes').value = it.notes || '';
+    } else {
+      ['fName','fSku','fUnit','fLocation','fSupplier','fNotes'].forEach(id2 => document.getElementById(id2).value = '');
+      document.getElementById('fCategory').value = activeCategory !== 'All' ? activeCategory : categories[0];
+      document.getElementById('fQty').value = 0;
+      document.getElementById('fThreshold').value = 0;
+      document.getElementById('fPrice').value = 0;
+    }
+    overlay.classList.add('open');
+    document.getElementById('fName').focus();
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    editingId = null;
+    if (pendingRerender){ pendingRerender = false; render(); }
+  }
+
+  async function saveItem(){
+    const name = document.getElementById('fName').value.trim();
+    if (!name){ showToast('Item name is required'); return; }
+
+    const data = {
+      name,
+      sku: document.getElementById('fSku').value.trim(),
+      category: document.getElementById('fCategory').value,
+      qty: Math.max(0, Number(document.getElementById('fQty').value) || 0),
+      unit: document.getElementById('fUnit').value.trim() || 'pcs',
+      threshold: Math.max(0, Number(document.getElementById('fThreshold').value) || 0),
+      price: Math.max(0, Number(document.getElementById('fPrice').value) || 0),
+      location: document.getElementById('fLocation').value.trim(),
+      supplier: document.getElementById('fSupplier').value.trim(),
+      notes: document.getElementById('fNotes').value.trim()
+    };
+
+    if (db){
+      const id = editingId || cryptoId();
+      // upsert covers both "normal edit" and "someone else deleted this
+      // item while I was editing it" — either way, this writes it back.
+      const { error } = await db.from('items').upsert(itemToRow({ id, ...data }));
+      if (error){ showToast('Could not save item'); return; }
+      showToast(editingId ? 'Item updated' : 'Item added');
+    } else {
+      if (editingId){
+        const it = items.find(i => i.id === editingId);
+        if (it) Object.assign(it, data); else items.push({ id: editingId, ...data });
+      } else {
+        items.push({ id: cryptoId(), ...data });
+      }
+      render();
+      showToast(editingId ? 'Item updated' : 'Item added');
+    }
+    closeModal();
+  }
+
+  document.getElementById('addItemBtn').addEventListener('click', () => openModal(null));
+  document.getElementById('emptyAddBtn').addEventListener('click', () => openModal(null));
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('cancelBtn').addEventListener('click', closeModal);
+  document.getElementById('saveBtn').addEventListener('click', saveItem);
+  document.getElementById('deleteBtn').addEventListener('click', () => { if (editingId) { confirmDelete(editingId); closeModal(); } });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; render(); });
+  document.getElementById('lowStockToggle').addEventListener('click', (e) => {
+    lowStockOnly = !lowStockOnly;
+    e.currentTarget.classList.toggle('is-on', lowStockOnly);
+    render();
+  });
+
+  document.getElementById('tabInventory').addEventListener('click', () => switchTab('inventory'));
+  document.getElementById('tabLog').addEventListener('click', () => switchTab('log'));
+
+  document.getElementById('syncNowBtn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.style.opacity = '0.5';
+    if (SUPABASE_READY){
+      connectionState = 'connecting';
+      updateConnectionUI();
+      await loadData();
+      showToast('Reconnected to Supabase');
+    } else {
+      showToast('Supabase isn\'t configured yet — see the banner above');
+    }
+    btn.style.opacity = '1';
+  });
+
+  // ---------- Stock Transaction Modal ----------
+  const txnOverlay = document.getElementById('txnOverlay');
+  const tItem = document.getElementById('tItem');
+  const tType = document.getElementById('tType');
+  const tQty = document.getElementById('tQty');
+  const tError = document.getElementById('tError');
+  const tStockHint = document.getElementById('tStockHint');
+  const tQtyLabel = document.getElementById('tQtyLabel');
+
+  function populateItemSelect(presetId){
+    tItem.innerHTML = items.map(i => `<option value="${i.id}">${escapeHtml(i.name)} (${escapeHtml(i.sku || 'no SKU')})</option>`).join('');
+    if (presetId && items.some(i => i.id === presetId)) tItem.value = presetId;
+  }
+
+  function updateTxnUI(){
+    const it = items.find(i => i.id === tItem.value);
+    const type = tType.value;
+    tError.classList.remove('show');
+
+    if (!it){
+      tStockHint.textContent = 'No item selected.';
+      return;
+    }
+
+    if (type === 'Adjustment'){
+      tQtyLabel.textContent = 'Corrected stock count';
+      tQty.min = 0;
+      tStockHint.textContent = `Current stock: ${it.qty} ${it.unit || ''}. Enter the true count after a physical check.`;
+      tStockHint.classList.remove('warn');
+    } else {
+      tQtyLabel.textContent = 'Quantity';
+      tQty.min = 1;
+      if (type === 'Issue'){
+        tStockHint.textContent = `Current stock: ${it.qty} ${it.unit || ''} available to issue.`;
+      } else {
+        tStockHint.textContent = `Current stock: ${it.qty} ${it.unit || ''}.`;
+      }
+      tStockHint.classList.remove('warn');
+    }
+  }
+
+  function openTxnModal(itemId, type){
+    if (items.length === 0){
+      showToast('Add an item before recording a transaction');
+      return;
+    }
+    editingMovementId = null;
+    document.getElementById('txnModalTitle').textContent = 'New stock transaction';
+    document.getElementById('txnSaveBtn').textContent = 'Confirm transaction';
+    document.getElementById('txnDeleteBtn').style.display = 'none';
+    populateItemSelect(itemId || (items[0] && items[0].id));
+    tType.value = type || 'Issue';
+    tQty.value = '';
+    document.getElementById('tReason').value = '';
+    document.getElementById('tPerson').value = '';
+    tError.classList.remove('show');
+    updateTxnUI();
+    txnOverlay.classList.add('open');
+    tQty.focus();
+  }
+
+  function openEditTxnModal(movementId){
+    const m = movements.find(x => x.id === movementId);
+    if (!m) return;
+    editingMovementId = movementId;
+    document.getElementById('txnModalTitle').textContent = 'Edit movement record';
+    document.getElementById('txnSaveBtn').textContent = 'Save changes';
+    document.getElementById('txnDeleteBtn').style.display = 'inline-flex';
+
+    populateItemSelect(m.itemId);
+    if (!items.some(i => i.id === m.itemId)){
+      // original item no longer exists — add a disabled placeholder so the record stays identifiable
+      const opt = document.createElement('option');
+      opt.value = m.itemId;
+      opt.textContent = `${m.itemName} (item deleted)`;
+      tItem.appendChild(opt);
+      tItem.value = m.itemId;
+    }
+    tType.value = m.type;
+    tQty.value = m.type === 'Adjustment' ? m.after : Math.abs(m.after - m.before);
+    document.getElementById('tReason').value = m.reason || '';
+    document.getElementById('tPerson').value = m.person || '';
+    tError.classList.remove('show');
+    updateTxnUI();
+    closeViewModal();
+    txnOverlay.classList.add('open');
+    tQty.focus();
+  }
+
+  function closeTxnModal(){
+    txnOverlay.classList.remove('open');
+    editingMovementId = null;
+    if (pendingRerender){ pendingRerender = false; render(); }
+  }
+
+  tItem.addEventListener('change', updateTxnUI);
+  tType.addEventListener('change', updateTxnUI);
+
+  async function saveTransaction(){
+    const type = tType.value;
+    const entered = Number(tQty.value);
+
+    if (!Number.isFinite(entered) || entered < 0 || (type !== 'Adjustment' && entered <= 0)){
+      tError.textContent = 'Enter a valid quantity.';
+      tError.classList.add('show');
+      return;
+    }
+
+    const it = items.find(i => i.id === tItem.value);
+    if (!it){ showToast('That item no longer exists — it may have been deleted elsewhere'); return; }
+
+    if (editingMovementId){
+      await applyMovementEdit(editingMovementId, it, type, entered);
+    } else {
+      await applyNewMovement(it, type, entered);
+    }
+  }
+
+  async function applyNewMovement(it, type, entered){
+    let before = Number(it.qty || 0);
+
+    // refetch the freshest quantity right before computing, to shrink the
+    // window where two people issuing stock at once could race each other
+    if (db){
+      const { data: fresh } = await db.from('items').select('qty').eq('id', it.id).single();
+      if (fresh) before = Number(fresh.qty || 0);
+    }
+
+    let after;
+    if (type === 'Issue'){
+      if (entered > before){
+        tError.textContent = `Cannot issue ${entered} ${it.unit || ''} — only ${before} available in stock.`;
+        tError.classList.add('show');
+        return;
+      }
+      after = before - entered;
+    } else if (type === 'Receive' || type === 'Return'){
+      after = before + entered;
+    } else {
+      after = entered;
+    }
+
+    const movement = {
+      id: cryptoId(),
+      itemId: it.id,
+      itemName: it.name,
+      sku: it.sku,
+      unit: it.unit,
+      type,
+      before,
+      after,
+      reason: document.getElementById('tReason').value.trim(),
+      person: document.getElementById('tPerson').value.trim(),
+      timestamp: new Date().toISOString()
+    };
+
+    if (db){
+      const { error: qtyErr } = await db.from('items').update({ qty: after, updated_at: new Date().toISOString() }).eq('id', it.id);
+      if (qtyErr){ showToast('Could not update stock'); return; }
+      const { error: moveErr } = await db.from('movements').insert(movementToRow(movement));
+      if (moveErr){ showToast('Stock updated, but the movement record failed to save'); }
+    } else {
+      it.qty = after;
+      movements.push(movement);
+      render();
+    }
+    closeTxnModal();
+    showToast(`${type} recorded — ${it.name} now at ${after} ${it.unit || ''}`);
+  }
+
+  async function applyMovementEdit(movementId, newItem, newType, entered){
+    const m = movements.find(x => x.id === movementId);
+    if (!m) return;
+
+    const oldItem = items.find(i => i.id === m.itemId);
+    const oldDelta = m.after - m.before;
+
+    // reverse the record's original effect on whichever item it originally touched
+    let oldItemNewQty = null;
+    if (oldItem) oldItemNewQty = Number(oldItem.qty || 0) - oldDelta;
+
+    // compute the new effect on the (possibly different) target item, off
+    // the freshest quantity we can get (post-reversal, if it's the same item)
+    let before = Number(newItem.qty || 0);
+    if (oldItem && oldItem.id === newItem.id && oldItemNewQty !== null) before = oldItemNewQty;
+    let after;
+
+    if (newType === 'Issue'){
+      if (entered > before){
+        tError.textContent = `Cannot issue ${entered} ${newItem.unit || ''} — only ${before} available in stock.`;
+        tError.classList.add('show');
+        return;
+      }
+      after = before - entered;
+    } else if (newType === 'Receive' || newType === 'Return'){
+      after = before + entered;
+    } else {
+      after = entered;
+    }
+
+    const editedAt = new Date().toISOString();
+    const updatedMovement = {
+      ...m,
+      itemId: newItem.id, itemName: newItem.name, sku: newItem.sku, unit: newItem.unit,
+      type: newType, before, after,
+      reason: document.getElementById('tReason').value.trim(),
+      person: document.getElementById('tPerson').value.trim(),
+      editedAt
+    };
+
+    if (db){
+      if (oldItem && oldItem.id !== newItem.id && oldItemNewQty !== null){
+        await db.from('items').update({ qty: oldItemNewQty, updated_at: editedAt }).eq('id', oldItem.id);
+      }
+      const { error: qtyErr } = await db.from('items').update({ qty: after, updated_at: editedAt }).eq('id', newItem.id);
+      if (qtyErr){ showToast('Could not update stock'); return; }
+      const { error: moveErr } = await db.from('movements').update(movementToRow(updatedMovement)).eq('id', movementId);
+      if (moveErr){ showToast('Stock updated, but the movement record failed to save'); }
+    } else {
+      if (oldItem) oldItem.qty = oldItemNewQty;
+      newItem.qty = after;
+      Object.assign(m, updatedMovement);
+      render();
+    }
+    closeTxnModal();
+    showToast(`Movement updated — ${newItem.name} now at ${after} ${newItem.unit || ''}`);
+  }
+
+  async function deleteMovementRecord(movementId){
+    const m = movements.find(x => x.id === movementId);
+    if (!m) return;
+
+    const it = items.find(i => i.id === m.itemId);
+    let restored = null;
+    if (it){
+      const delta = m.after - m.before;
+      restored = Number(it.qty || 0) - delta;
+      if (restored < 0){
+        showToast(`Can't delete — would leave "${it.name}" at a negative stock. Adjust it first.`);
+        return;
+      }
+    }
+
+    if (db){
+      if (it && restored !== null){
+        const { error: qtyErr } = await db.from('items').update({ qty: restored, updated_at: new Date().toISOString() }).eq('id', it.id);
+        if (qtyErr){ showToast('Could not update stock'); return; }
+      }
+      const { error } = await db.from('movements').delete().eq('id', movementId);
+      if (error){ showToast('Could not delete the movement record'); return; }
+    } else {
+      if (it && restored !== null) it.qty = restored;
+      movements = movements.filter(x => x.id !== movementId);
+      render();
+    }
+    closeTxnModal();
+    closeViewModal();
+    showToast('Movement record deleted, stock updated');
+  }
+
+  function confirmDeleteMovement(movementId){
+    const m = movements.find(x => x.id === movementId);
+    if (!m) return;
+    if (!confirm(`Delete this ${m.type} record for "${m.itemName}"? The affected item's stock will be adjusted back automatically.`)) return;
+    deleteMovementRecord(movementId);
+  }
+
+  document.getElementById('newTxnBtn').addEventListener('click', () => openTxnModal(null, 'Issue'));
+  document.getElementById('logEmptyAddBtn').addEventListener('click', () => openTxnModal(null, 'Issue'));
+  document.getElementById('txnModalClose').addEventListener('click', closeTxnModal);
+  document.getElementById('txnCancelBtn').addEventListener('click', closeTxnModal);
+  document.getElementById('txnSaveBtn').addEventListener('click', saveTransaction);
+  document.getElementById('txnDeleteBtn').addEventListener('click', () => { if (editingMovementId) confirmDeleteMovement(editingMovementId); });
+  txnOverlay.addEventListener('click', (e) => { if (e.target === txnOverlay) closeTxnModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && txnOverlay.classList.contains('open')) closeTxnModal();
+    if (e.key === 'Escape' && viewOverlay.classList.contains('open')) closeViewModal();
+  });
+
+  // ---------- View Movement Modal ----------
+  const viewOverlay = document.getElementById('viewOverlay');
+  let viewingMovementId = null;
+
+  function openViewModal(movementId){
+    const m = movements.find(x => x.id === movementId);
+    if (!m) return;
+    viewingMovementId = movementId;
+    const delta = m.after - m.before;
+    const deltaLabel = (delta >= 0 ? '+' : '') + delta;
+    const itemStillExists = items.some(i => i.id === m.itemId);
+
+    const rows = [
+      ['Item', `${escapeHtml(m.itemName)}${itemStillExists ? '' : ' (deleted)'}`],
+      ['SKU', escapeHtml(m.sku || '—')],
+      ['Movement type', `<span class="move-badge type-${m.type.toLowerCase()}">${escapeHtml(m.type)}</span>`],
+      ['Quantity change', `${deltaLabel} ${escapeHtml(m.unit || '')}`],
+      ['Before → After', `${m.before} → ${m.after} ${escapeHtml(m.unit || '')}`],
+      ['Reference / reason', escapeHtml(m.reason || '—')],
+      ['Recorded by', escapeHtml(m.person || '—')],
+      ['Recorded at', fmtTimestamp(m.timestamp)],
+    ];
+    if (m.editedAt) rows.push(['Last edited', fmtTimestamp(m.editedAt)]);
+
+    document.getElementById('viewBody').innerHTML = rows.map(([label, value]) => `
+      <div class="view-row">
+        <div class="view-label">${label}</div>
+        <div class="view-value">${value}</div>
+      </div>
+    `).join('');
+
+    viewOverlay.classList.add('open');
+  }
+
+  function closeViewModal(){
+    viewOverlay.classList.remove('open');
+    viewingMovementId = null;
+    if (pendingRerender){ pendingRerender = false; render(); }
+  }
+
+  document.getElementById('viewModalClose').addEventListener('click', closeViewModal);
+  document.getElementById('viewCloseBtn').addEventListener('click', closeViewModal);
+  document.getElementById('viewEditBtn').addEventListener('click', () => { if (viewingMovementId) openEditTxnModal(viewingMovementId); });
+  viewOverlay.addEventListener('click', (e) => { if (e.target === viewOverlay) closeViewModal(); });
+
+  loadData();
+})();
+</script>
+</body>
+</html>
