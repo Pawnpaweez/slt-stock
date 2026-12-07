@@ -622,6 +622,74 @@
     .search-wrap{ flex:1 1 200px; }
   }
 
+
+  /* ---------- Product photos + popup ---------- */
+  .item-link{
+    display:flex; align-items:center; gap:12px;
+    background:none; border:none; padding:0; cursor:pointer;
+    font:inherit; color:inherit; text-align:left;
+  }
+  .item-link-text{ display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
+  .item-link:hover .item-name{ color:var(--sky-ink); text-decoration:underline; text-underline-offset:3px; }
+  .item-thumb{
+    width:48px; height:48px; border-radius:12px; flex-shrink:0;
+    object-fit:cover; background:#FFF1E1; border:1px solid var(--border);
+  }
+  .item-thumb.empty{ display:flex; align-items:center; justify-content:center; color:#D9BFA3; }
+  .item-thumb.empty svg{ width:22px; height:22px; }
+
+  .photo-field{ display:flex; gap:14px; align-items:center; }
+  .photo-preview{
+    width:104px; height:104px; flex-shrink:0; border-radius:14px; overflow:hidden;
+    background:var(--surface-2); border:1px dashed var(--border-strong);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-faint); font-size:12.5px; text-align:center;
+  }
+  .photo-preview img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-actions{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .photo-actions .btn-sm{ flex:none; }
+  .photo-hint{ flex-basis:100%; font-size:12.5px; color:var(--text-faint); line-height:1.4; }
+
+  .btn-issue{ background:var(--coral-tint); color:#A03A3A; border-color:#F8C4C4; }
+  .btn-issue:hover{ background:#FCD6D6; }
+  .btn-receive{ background:var(--sky-tint); color:var(--sky-ink); border-color:#BFE0F0; }
+  .btn-receive:hover{ background:#D3EAF6; }
+
+  .item-popup{ max-width:560px; }
+  .ip-photo{
+    margin-bottom:16px; border-radius:18px; overflow:hidden;
+    background:linear-gradient(135deg, var(--sky-tint), var(--amber-tint) 60%, var(--peach-tint));
+    display:flex; align-items:center; justify-content:center;
+    min-height:150px;
+  }
+  .ip-photo a{ display:block; width:100%; }
+  .ip-photo img{ display:block; width:100%; max-height:min(34vh, 300px); object-fit:contain; background:transparent; }
+  .ip-empty{ text-align:center; color:var(--text-faint); padding:28px 12px; font-size:14px; }
+  .ip-empty svg{ width:44px; height:44px; color:#D9BFA3; margin-bottom:6px; }
+  .ip-empty .btn{ margin-top:10px; flex:none; }
+  .ip-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  /* action buttons stay visible at the bottom of the popup while the details scroll */
+  .item-popup .modal-footer{
+    position:sticky; bottom:-26px;
+    margin:18px -26px -26px; padding:14px 26px 18px;
+    background:#fff; border-top:1px solid var(--border);
+    border-radius:0 0 22px 22px;
+  }
+  .ip-tile{ background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; min-width:0; }
+  .ip-wide{ grid-column:1 / -1; }
+  .ip-label{ font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--text-faint); margin-bottom:4px; }
+  .ip-value{ font-size:15px; font-weight:600; word-break:break-word; }
+  .ip-notes{ font-weight:400; white-space:pre-wrap; }
+  .item-popup .modal-footer .btn{ white-space:nowrap; }
+  @media (max-width: 520px){
+    .item-popup{ padding:20px; }
+    .item-popup .modal-footer{ bottom:-20px; margin:16px -20px -20px; padding:12px 20px 16px; gap:8px; }
+    .item-popup .modal-footer .btn{ padding:0 12px; }
+    .ip-tile{ padding:9px 10px; }
+    .ip-value{ font-size:14px; }
+    .photo-field{ flex-direction:column; align-items:flex-start; }
+  }
+
   :focus-visible{ outline:3px solid rgba(117,189,224,.65); outline-offset:2px; }
 </style>
 </head>
@@ -778,6 +846,18 @@
         <label for="fName">Item name</label>
         <input type="text" id="fName" placeholder="e.g. MC4 Connector Pair">
       </div>
+      <div class="field">
+        <label>Photo</label>
+        <div class="photo-field">
+          <div class="photo-preview" id="photoPreview"><span>No photo yet</span></div>
+          <div class="photo-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="photoChooseBtn">📷 Choose photo</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="photoRemoveBtn" style="display:none;">Remove</button>
+            <div class="photo-hint" id="photoHint"></div>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" style="display:none;">
+        </div>
+      </div>
       <div class="form-row">
         <div class="field">
           <label for="fSku">SKU</label>
@@ -879,6 +959,24 @@
   </div>
 </div>
 
+<!-- Item popup (opens when you click a product name) -->
+<div class="modal-overlay" id="itemViewOverlay">
+  <div class="modal item-popup">
+    <div class="modal-head">
+      <div class="modal-title" id="ipTitle">Item</div>
+      <button class="modal-close" id="ipClose" aria-label="Close">✕</button>
+    </div>
+    <div class="ip-photo" id="ipPhoto"></div>
+    <div class="ip-grid" id="ipMeta"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="ipEdit">✎ Edit</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-issue" id="ipIssue">↓ Issue</button>
+      <button class="btn btn-receive" id="ipReceive">↑ Receive</button>
+    </div>
+  </div>
+</div>
+
 <!-- View Movement Modal -->
 <div class="modal-overlay" id="viewOverlay">
   <div class="modal">
@@ -954,6 +1052,10 @@
 
   let connectionState = 'connecting'; // 'connecting' | 'online' | 'offline' | 'unconfigured'
   let lastLoadError = '';
+  let imagesSupported = false;   // true once the database has the image_url column
+  let modalItemId = null;        // id of the item being added/edited (needed before saving, for the photo upload path)
+  let modalImage = { blob: null, previewUrl: null, remove: false, existingUrl: null };
+  let popupItemId = null;
   let realtimeChannel = null;
 
   let items = [];
@@ -999,10 +1101,12 @@
 
   // ---------- Row <-> app-model mapping ----------
   function rowToItem(r){
-    return { id: r.id, name: r.name, sku: r.sku || '', category: r.category, qty: Number(r.qty)||0, unit: r.unit || 'pcs', threshold: Number(r.threshold)||0, price: Number(r.price)||0, location: r.location || '', supplier: r.supplier || '', notes: r.notes || '' };
+    return { id: r.id, name: r.name, sku: r.sku || '', category: r.category, qty: Number(r.qty)||0, unit: r.unit || 'pcs', threshold: Number(r.threshold)||0, price: Number(r.price)||0, location: r.location || '', supplier: r.supplier || '', notes: r.notes || '', imageUrl: r.image_url || r.imageUrl || null };
   }
   function itemToRow(i){
-    return { id: i.id, name: i.name, sku: i.sku, category: i.category, qty: i.qty, unit: i.unit, threshold: i.threshold, price: i.price, location: i.location, supplier: i.supplier, notes: i.notes, updated_at: new Date().toISOString() };
+    const row = { id: i.id, name: i.name, sku: i.sku, category: i.category, qty: i.qty, unit: i.unit, threshold: i.threshold, price: i.price, location: i.location, supplier: i.supplier, notes: i.notes, updated_at: new Date().toISOString() };
+    if (imagesSupported) row.image_url = i.imageUrl || null;   // only sent once the column exists
+    return row;
   }
   function rowToMovement(r){
     return { id: r.id, itemId: r.item_id, itemName: r.item_name, sku: r.sku || '', unit: r.unit || '', type: r.type, before: Number(r.before), after: Number(r.after), reason: r.reason || '', person: r.person || '', timestamp: r.timestamp, editedAt: r.edited_at || null };
@@ -1015,6 +1119,7 @@
   async function loadData(){
     if (!SUPABASE_READY){
       connectionState = 'unconfigured';
+      imagesSupported = true;   // sample mode keeps photos for this session only
       items = seedData();
       movements = [];
       categories = DEFAULT_CATEGORIES.slice();
@@ -1039,6 +1144,12 @@
       if (categories.length === 0 && items.length === 0){
         await seedDatabase();
       }
+
+      // photos need one extra column + storage bucket (add-photos.sql); detect it so the app still works without
+      try{
+        const { error: imgErr } = await db.from('items').select('image_url').limit(1);
+        imagesSupported = !imgErr;
+      }catch(e){ imagesSupported = false; }
 
       connectionState = 'online';
       render();
@@ -1177,6 +1288,7 @@
   let isModalOpen = () => document.getElementById('modalOverlay').classList.contains('open')
     || document.getElementById('txnOverlay').classList.contains('open')
     || document.getElementById('viewOverlay').classList.contains('open')
+    || document.getElementById('itemViewOverlay').classList.contains('open')
     || document.getElementById('catOverlay').classList.contains('open');
 
   function buildNav(){
@@ -1587,8 +1699,15 @@
         return `
         <tr data-id="${i.id}">
           <td>
-            <div class="item-name">${escapeHtml(i.name)}</div>
-            <div class="item-sku">${escapeHtml(i.sku || '—')}</div>
+            <button type="button" class="item-link" data-action="view-item" data-id="${i.id}" title="Click to see photo and details">
+              ${i.imageUrl
+                ? `<img class="item-thumb" src="${escapeHtml(i.imageUrl)}" alt="" loading="lazy">`
+                : `<span class="item-thumb empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`}
+              <span class="item-link-text">
+                <span class="item-name">${escapeHtml(i.name)}</span>
+                <span class="item-sku">${escapeHtml(i.sku || '—')}</span>
+              </span>
+            </button>
           </td>
           <td><span class="cat-tag">${escapeHtml(i.category)}</span></td>
           <td>
@@ -1698,6 +1817,7 @@
   }
 
   function attachRowEvents(){
+    document.querySelectorAll('[data-action="view-item"]').forEach(b => b.addEventListener('click', () => openItemPopup(b.dataset.id)));
     document.querySelectorAll('[data-action="issue"]').forEach(b => b.addEventListener('click', () => openTxnModal(b.dataset.id, 'Issue')));
     document.querySelectorAll('[data-action="receive"]').forEach(b => b.addEventListener('click', () => openTxnModal(b.dataset.id, 'Receive')));
     document.querySelectorAll('[data-action="edit"]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.id)));
@@ -1739,6 +1859,8 @@
     document.getElementById('modalTitle').textContent = isEdit ? 'Edit item' : 'Add item';
     document.getElementById('deleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
     refreshCategorySelect();
+    modalItemId = isEdit ? id : cryptoId();
+    resetModalImage(isEdit ? ((items.find(i => i.id === id) || {}).imageUrl || null) : null);
 
     if (isEdit){
       const it = items.find(i => i.id === id);
@@ -1766,6 +1888,7 @@
   function closeModal(){
     overlay.classList.remove('open');
     editingId = null;
+    clearModalImagePreview();
     if (pendingRerender){ pendingRerender = false; render(); }
   }
 
@@ -1786,25 +1909,179 @@
       notes: document.getElementById('fNotes').value.trim()
     };
 
-    if (db){
-      const id = editingId || cryptoId();
-      // upsert covers both "normal edit" and "someone else deleted this
-      // item while I was editing it" — either way, this writes it back.
-      const { error } = await db.from('items').upsert(itemToRow({ id, ...data }));
-      if (error){ showToast('Could not save item'); return; }
-      showToast(editingId ? 'Item updated' : 'Item added');
-    } else {
-      if (editingId){
-        const it = items.find(i => i.id === editingId);
-        if (it) Object.assign(it, data); else items.push({ id: editingId, ...data });
-      } else {
-        items.push({ id: cryptoId(), ...data });
+    const saveBtn = document.getElementById('saveBtn');
+    const saveLabel = saveBtn.textContent;
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving…';
+    try{
+      if (modalImage.pending) await modalImage.pending;   // a big photo may still be shrinking
+      const id = editingId || modalItemId || cryptoId();
+      const existing = items.find(i => i.id === id);
+      const oldUrl = existing ? (existing.imageUrl || null) : null;
+      let imageUrl = oldUrl;
+      if (imagesSupported){
+        if (modalImage.remove) imageUrl = null;
+        if (modalImage.blob){
+          if (db){
+            try{ imageUrl = await uploadItemImage(id, modalImage.blob); }
+            catch(e){ showToast('Photo upload failed: ' + (e.message || 'storage error') + ' — nothing was saved'); return; }
+          } else {
+            imageUrl = URL.createObjectURL(modalImage.blob);   // sample mode: kept for this session only
+          }
+        }
       }
-      render();
+      if (db){
+        // upsert covers both "normal edit" and "someone else deleted this
+        // item while I was editing it" — either way, this writes it back.
+        const { error } = await db.from('items').upsert(itemToRow({ id, ...data, imageUrl }));
+        if (error){ showToast('Could not save item'); return; }
+        if (oldUrl && oldUrl !== imageUrl) removeImageByUrl(oldUrl);
+      } else {
+        if (existing) Object.assign(existing, data, { imageUrl }); else items.push({ id, ...data, imageUrl });
+        render();
+      }
       showToast(editingId ? 'Item updated' : 'Item added');
+      closeModal();
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = saveLabel;
     }
-    closeModal();
   }
+
+  // ---------- Photos ----------
+  // Shrinks a photo before upload (phones take 4–12 MB pictures; ~1000px is plenty for a stock list).
+  function resizeImageFile(file, maxDim = 1000, quality = 0.82){
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        if (!ctx){ URL.revokeObjectURL(url); resolve(file); return; }
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);               // PNGs with transparency get a white background
+        ctx.drawImage(img, 0, 0, w, h);
+        c.toBlob(b => { URL.revokeObjectURL(url); resolve(b || file); }, 'image/jpeg', quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file is not a readable picture')); };
+      img.src = url;
+    });
+  }
+
+  async function uploadItemImage(itemId, blob){
+    const path = itemId + '/' + Date.now() + '.jpg';
+    const { error } = await db.storage.from('item-images').upload(path, blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '31536000' });
+    if (error) throw error;
+    const { data } = db.storage.from('item-images').getPublicUrl(path);
+    return data.publicUrl;
+  }
+
+  function removeImageByUrl(url){
+    // best effort: tidy up the old file after a photo is replaced or removed
+    try{
+      const m = String(url).match(/\/item-images\/([^?]+)/);
+      if (db && m) db.storage.from('item-images').remove([decodeURIComponent(m[1])]);
+    }catch(e){ /* not critical */ }
+  }
+
+  function clearModalImagePreview(){
+    if (modalImage.previewUrl){ try{ URL.revokeObjectURL(modalImage.previewUrl); }catch(e){} }
+    modalImage = { blob: null, previewUrl: null, remove: false, existingUrl: null };
+  }
+
+  function resetModalImage(existingUrl){
+    clearModalImagePreview();
+    modalImage.existingUrl = existingUrl || null;
+    refreshPhotoUI();
+  }
+
+  function refreshPhotoUI(){
+    const box = document.getElementById('photoPreview');
+    const chooseBtn = document.getElementById('photoChooseBtn');
+    const removeBtn = document.getElementById('photoRemoveBtn');
+    const hint = document.getElementById('photoHint');
+    const shown = modalImage.previewUrl || (modalImage.remove ? null : modalImage.existingUrl);
+    box.innerHTML = shown ? '<img alt="Item photo" src="' + escapeHtml(shown) + '">' : '<span>No photo yet</span>';
+    removeBtn.style.display = shown ? 'inline-flex' : 'none';
+    chooseBtn.disabled = !imagesSupported;
+    chooseBtn.textContent = shown ? '📷 Change photo' : '📷 Choose photo';
+    hint.textContent = imagesSupported
+      ? 'Take a picture or pick one from your gallery. It is shrunk automatically.'
+      : 'Photos are off until you run add-photos.sql once in Supabase (see README).';
+  }
+
+  document.getElementById('photoChooseBtn').addEventListener('click', () => document.getElementById('photoInput').click());
+  document.getElementById('photoInput').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const session = modalImage;                       // identifies this open form, so a late result can't land in another one
+    document.getElementById('photoHint').textContent = 'Preparing photo…';
+    session.pending = (async () => {
+      try{
+        const blob = await resizeImageFile(file);
+        if (modalImage !== session) return;           // the form was closed meanwhile
+        if (session.previewUrl){ try{ URL.revokeObjectURL(session.previewUrl); }catch(err){} }
+        session.blob = blob;
+        session.previewUrl = URL.createObjectURL(blob);
+        session.remove = false;
+      }catch(err){
+        if (modalImage === session) showToast(err.message || 'Could not read that picture');
+      }
+    })();
+    await session.pending;
+    session.pending = null;
+    if (modalImage === session) refreshPhotoUI();
+  });
+  document.getElementById('photoRemoveBtn').addEventListener('click', () => {
+    if (modalImage.previewUrl){ try{ URL.revokeObjectURL(modalImage.previewUrl); }catch(err){} }
+    modalImage.blob = null;
+    modalImage.previewUrl = null;
+    modalImage.remove = true;
+    refreshPhotoUI();
+  });
+
+  // ---------- Item popup (click a product name) ----------
+  function openItemPopup(id){
+    const it = items.find(i => i.id === id);
+    if (!it) return;
+    popupItemId = id;
+    const ch = chargeSegments(it.qty, it.threshold);
+    document.getElementById('ipTitle').textContent = it.name;
+    document.getElementById('ipPhoto').innerHTML = it.imageUrl
+      ? '<a href="' + escapeHtml(it.imageUrl) + '" target="_blank" rel="noopener" title="Open full size"><img alt="' + escapeHtml(it.name) + '" src="' + escapeHtml(it.imageUrl) + '"></a>'
+      : '<div class="ip-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><div>No photo yet</div><button type="button" class="btn btn-ghost btn-sm" id="ipAddPhoto">Add a photo</button></div>';
+    const tile = (label, value) => '<div class="ip-tile"><div class="ip-label">' + label + '</div><div class="ip-value">' + value + '</div></div>';
+    document.getElementById('ipMeta').innerHTML =
+      tile('Category', '<span class="cat-tag">' + escapeHtml(it.category) + '</span>') +
+      tile('Stock', '<span class="stock-pill ' + ch.level + '">' + ch.label + '</span>') +
+      tile('Quantity', escapeHtml(String(it.qty)) + ' <span class="qty-unit">' + escapeHtml(it.unit || '') + '</span>') +
+      tile('Unit price', fmtMoney(it.price || 0)) +
+      tile('SKU', escapeHtml(it.sku || '—')) +
+      tile('Location', escapeHtml(it.location || '—')) +
+      tile('Supplier', escapeHtml(it.supplier || '—')) +
+      tile('Reorder at', escapeHtml(String(it.threshold)) + ' <span class="qty-unit">' + escapeHtml(it.unit || '') + '</span>') +
+      (it.notes ? '<div class="ip-tile ip-wide"><div class="ip-label">Notes</div><div class="ip-value ip-notes">' + escapeHtml(it.notes) + '</div></div>' : '');
+    const addBtn = document.getElementById('ipAddPhoto');
+    if (addBtn) addBtn.addEventListener('click', () => { const id2 = popupItemId; closeItemPopup(); openModal(id2); });
+    document.getElementById('itemViewOverlay').classList.add('open');
+  }
+
+  function closeItemPopup(){
+    document.getElementById('itemViewOverlay').classList.remove('open');
+    popupItemId = null;
+    if (pendingRerender){ pendingRerender = false; render(); }
+  }
+
+  document.getElementById('ipClose').addEventListener('click', closeItemPopup);
+  document.getElementById('itemViewOverlay').addEventListener('click', e => { if (e.target.id === 'itemViewOverlay') closeItemPopup(); });
+  document.getElementById('ipEdit').addEventListener('click', () => { const id = popupItemId; closeItemPopup(); if (id) openModal(id); });
+  document.getElementById('ipIssue').addEventListener('click', () => { const id = popupItemId; closeItemPopup(); if (id) openTxnModal(id, 'Issue'); });
+  document.getElementById('ipReceive').addEventListener('click', () => { const id = popupItemId; closeItemPopup(); if (id) openTxnModal(id, 'Receive'); });
 
   document.getElementById('addItemBtn').addEventListener('click', () => openModal(null));
   document.getElementById('emptyAddBtn').addEventListener('click', () => openModal(null));
@@ -2116,6 +2393,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && txnOverlay.classList.contains('open')) closeTxnModal();
     if (e.key === 'Escape' && viewOverlay.classList.contains('open')) closeViewModal();
+    if (e.key === 'Escape' && document.getElementById('itemViewOverlay').classList.contains('open')) closeItemPopup();
   });
 
   // ---------- View Movement Modal ----------
