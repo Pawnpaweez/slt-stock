@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F8D49B">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F8D49B'/%3E%3Cstop offset='1' stop-color='%23F89B9B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2375BDE0'/%3E%3Ccircle cx='32' cy='42' r='17' fill='url(%23g)'/%3E%3Crect y='42' width='64' height='22' fill='%2375BDE0'/%3E%3C/svg%3E">
-<title>SLT Stock — Solar Accessories Inventory</title>
+<title>SLT Stock — ระบบจัดการสต็อกอุปกรณ์โซลาร์เซลล์</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans = the typeface Google Calendar uses (free under the SIL Open Font License since late 2025; includes Thai).
+     Noto Sans Thai is only a safety net for devices that cannot load it. One link per font so a failure never takes the others down. -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400..700&display=swap" rel="stylesheet">
 <style>
   /* =====================================================
      SLT Stock — "Sunrise" theme
@@ -47,6 +52,8 @@
     --red:#BF4747;
     --red-dim:#FEE9E9;
 
+    --font:'Google Sans','Noto Sans Thai','Noto Sans Thai UI',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-mono:'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --radius:16px;
     --shadow-sm:0 1px 2px rgba(120,80,40,.06), 0 3px 10px rgba(120,80,40,.06);
     --shadow-md:0 12px 36px rgba(120,80,40,.18);
@@ -58,7 +65,7 @@
       linear-gradient(180deg, #DDEFF8 0%, #FDEBD3 55%, rgba(255,249,242,0) 100%) top / 100% 460px no-repeat,
       var(--bg);
     color:var(--text);
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:15px;
     line-height:1.45;
     min-height:100vh;
@@ -94,7 +101,7 @@
   }
   .brand-logo-img{ width:100%; max-width:210px; height:auto; display:block; }
   .brand-caption{
-    font-family:'Space Grotesk','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:13px;
     font-weight:700;
     color:var(--sky-ink);
@@ -222,7 +229,7 @@
     border-radius:8px;
     padding:7px 9px;
     color:var(--text);
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:14.5px;
   }
   .cat-rename-input:hover{ border-color:var(--border-strong); }
@@ -248,7 +255,7 @@
     border-radius:12px;
     padding:0 14px;
     color:var(--text);
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:14.5px;
   }
   .cat-add-row input:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(117,189,224,.25); }
@@ -274,7 +281,7 @@
     flex-wrap:wrap;
   }
   .page-title{
-    font-family:'Space Grotesk','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-weight:700;
     font-size:30px;
     letter-spacing:-0.02em;
@@ -293,7 +300,7 @@
     color:var(--text);
     font-size:14.5px;
     width:250px;
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     transition:border-color .12s ease, box-shadow .12s ease;
   }
   .search-input::placeholder{ color:var(--text-faint); }
@@ -304,7 +311,7 @@
   }
 
   .btn{
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:14px;
     font-weight:600;
     min-height:42px;
@@ -365,7 +372,7 @@
     display:flex; align-items:center; justify-content:space-between;
   }
   .stat-value{
-    font-family:'Space Grotesk','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:30px;
     font-weight:700;
     letter-spacing:-0.02em;
@@ -388,7 +395,7 @@
     border-bottom:1px solid var(--border);
     background:linear-gradient(180deg, #fff, #FFFAF4);
   }
-  .panel-title{ font-family:'Space Grotesk','Noto Sans Thai',sans-serif; font-weight:700; font-size:18px; }
+  .panel-title{ font-family:var(--font); font-weight:700; font-size:18px; }
   .panel-sub{ font-size:13px; color:var(--text-faint); margin-top:2px; }
 
   table{ width:100%; border-collapse:collapse; }
@@ -415,7 +422,7 @@
   tbody tr:hover{ background:#FFF9F0; }
 
   .item-name{ font-weight:600; color:var(--text); min-width:140px; }
-  .item-sku{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-faint); margin-top:3px; }
+  .item-sku{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); margin-top:3px; }
 
   .cat-tag{
     display:inline-block;
@@ -456,7 +463,7 @@
     display:inline-flex; align-items:center; gap:5px;
     min-height:34px; padding:0 12px;
     border-radius:999px;
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:13px; font-weight:600;
     border:1px solid transparent;
     cursor:pointer; white-space:nowrap;
@@ -512,7 +519,7 @@
     padding:26px;
   }
   .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
-  .modal-title{ font-family:'Space Grotesk','Noto Sans Thai',sans-serif; font-weight:700; font-size:20px; }
+  .modal-title{ font-family:var(--font); font-weight:700; font-size:20px; }
   .modal-close{
     width:34px; height:34px; border-radius:50%; border:none;
     background:var(--surface-2); color:var(--text-dim);
@@ -535,7 +542,7 @@
     border-radius:12px;
     padding:10px 12px;
     color:var(--text);
-    font-family:'Inter','Noto Sans Thai',sans-serif;
+    font-family:var(--font);
     font-size:14.5px;
   }
   .field input:focus, .field select:focus, .field textarea:focus{
@@ -563,7 +570,7 @@
   /* ---------- Tabs ---------- */
   .tabs{ display:flex; gap:4px; background:#fff; border:1px solid var(--border-strong); border-radius:14px; padding:4px; }
   .tab-btn{
-    font-family:'Inter','Noto Sans Thai',sans-serif; font-size:14px; font-weight:600;
+    font-family:var(--font); font-size:14px; font-weight:600;
     padding:8px 16px; min-height:34px; border-radius:10px; border:none; background:transparent;
     color:var(--text-dim); cursor:pointer; transition:all .12s ease;
   }
@@ -702,7 +709,7 @@
   .auth-card [hidden]{ display:none !important; }
   .auth-logo{ display:flex; justify-content:center; margin-bottom:18px; }
   .auth-logo img{ width:100%; max-width:230px; height:auto; display:block; }
-  .auth-title{ font-family:'Space Grotesk','Noto Sans Thai',sans-serif; font-size:24px; font-weight:700; text-align:center; letter-spacing:-0.02em; }
+  .auth-title{ font-family:var(--font); font-size:24px; font-weight:700; text-align:center; letter-spacing:-0.02em; }
   .auth-sub{ text-align:center; color:var(--text-dim); font-size:14px; margin:6px 0 22px; line-height:1.5; }
   .auth-card .field{ margin-bottom:14px; }
   .auth-error{ color:var(--coral-ink); font-size:13.5px; font-weight:500; min-height:20px; margin:2px 0 8px; }
@@ -748,6 +755,23 @@
   /* what each role gets to see (the database enforces the same rules) */
   .role-viewer .needs-staff, .role-viewer .needs-admin, .role-staff .needs-admin{ display:none !important; }
 
+
+  /* ---------- Thai typography ---------- */
+  body{ font-size:16px; line-height:1.55; }
+  .nav-item{ font-size:15px; }
+  .nav-section-label, .stat-label, thead th, .ip-label, .acct-section-title{ text-transform:none; letter-spacing:0; font-size:13.5px; }
+  .page-title, .auth-title, .modal-title, .panel-title, .stat-value{ letter-spacing:0; }
+  .page-title{ line-height:1.3; }
+  tbody td{ font-size:15px; }
+  .btn{ font-size:15px; line-height:1.3; }
+  .row-btn{ font-size:14px; }
+  .stock-pill, .cat-tag, .move-badge, .role-badge, .nav-count, .you-tag{ font-size:13.5px; line-height:1.5; }
+  .field label{ font-size:14px; }
+  .search-input, .field input, .field select, .field textarea, .cat-add-row input, .cat-rename-input{ font-size:15.5px; }
+  .panel-sub, .stat-sub, .photo-hint, .users-help, .sidebar-footer{ font-size:13.5px; }
+  .brand-caption{ font-size:13px; }
+  .item-sku{ font-size:12.5px; }
+  .qty-cell{ white-space:nowrap; }
   :focus-visible{ outline:3px solid rgba(117,189,224,.65); outline-offset:2px; }
 </style>
 </head>
@@ -758,20 +782,20 @@
 <div class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-logo"><img id="authLogoImg" alt=""></div>
-    <div id="authLoading" class="auth-loading">Checking your sign-in…</div>
+    <div id="authLoading" class="auth-loading">กำลังตรวจสอบการเข้าสู่ระบบ…</div>
     <form id="loginForm" hidden novalidate>
-      <h1 class="auth-title">Sign in</h1>
-      <p class="auth-sub">Use the email and password your administrator gave you.</p>
-      <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username"></div>
-      <div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password"></div>
+      <h1 class="auth-title">เข้าสู่ระบบ</h1>
+      <p class="auth-sub">ใช้อีเมลและรหัสผ่านที่ผู้ดูแลระบบให้ไว้</p>
+      <div class="field"><label for="loginEmail">อีเมล</label><input type="email" id="loginEmail" autocomplete="username"></div>
+      <div class="field"><label for="loginPassword">รหัสผ่าน</label><input type="password" id="loginPassword" autocomplete="current-password"></div>
       <div class="auth-error" id="loginError" role="alert"></div>
-      <button type="submit" class="btn btn-primary" id="loginBtn">Sign in</button>
-      <div class="auth-foot">Accounts are created by your administrator.</div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">เข้าสู่ระบบ</button>
+      <div class="auth-foot">บัญชีผู้ใช้สร้างโดยผู้ดูแลระบบ</div>
     </form>
     <div id="authPending" class="auth-box" hidden>
-      <h1 class="auth-title" id="authPendingTitle">Waiting for approval</h1>
+      <h1 class="auth-title" id="authPendingTitle">รอการอนุมัติ</h1>
       <p class="auth-sub" id="authPendingText"></p>
-      <button class="btn btn-ghost" id="pendingSignOut">Sign out</button>
+      <button class="btn btn-ghost" id="pendingSignOut">ออกจากระบบ</button>
     </div>
   </div>
 </div>
@@ -787,8 +811,8 @@
 
     <div>
       <div class="nav-section-label-row">
-        <div class="nav-section-label">Categories</div>
-        <button class="manage-cat-btn needs-admin" id="manageCatBtn">Manage</button>
+        <div class="nav-section-label">หมวดหมู่</div>
+        <button class="manage-cat-btn needs-admin" id="manageCatBtn">จัดการ</button>
       </div>
       <ul class="nav-list" id="navList"></ul>
     </div>
@@ -796,12 +820,12 @@
     <div class="sidebar-footer">
       <div class="sync-row">
         <span class="sync-dot"></span>
-        <span id="syncStatus">Loading…</span>
+        <span id="syncStatus">กำลังโหลด…</span>
       </div>
-      <span id="modeFooterNote">Loading…</span>
+      <span id="modeFooterNote">กำลังโหลด…</span>
       <div class="file-controls">
-        <button class="btn btn-ghost btn-sm needs-admin" id="importBtn" title="Import data from an old SLT Stock file or a backup">📥 Import</button>
-        <button class="btn btn-ghost btn-sm" id="exportBtn" title="Download a backup of all your data">📤 Backup</button>
+        <button class="btn btn-ghost btn-sm needs-admin" id="importBtn" title="นำเข้าข้อมูลจากไฟล์ SLT Stock เดิมหรือไฟล์สำรอง">📥 นำเข้า</button>
+        <button class="btn btn-ghost btn-sm" id="exportBtn" title="ดาวน์โหลดไฟล์สำรองข้อมูลทั้งหมด">📤 สำรองข้อมูล</button>
       </div>
       <input type="file" id="importFileInput" accept=".html,.json,application/json,text/html" style="display:none;">
     </div>
@@ -809,107 +833,107 @@
 
   <main class="main">
     <div class="publish-banner" id="publishBanner" style="display:none;">
-      <span>Connecting to the database…</span>
+      <span>กำลังเชื่อมต่อฐานข้อมูล…</span>
       <span class="publish-banner-hint"></span>
     </div>
     <div class="topbar">
       <div>
-        <div class="page-title" id="pageTitle">All <span class="accent">Stock</span></div>
+        <div class="page-title" id="pageTitle">สินค้า<span class="accent">ทั้งหมด</span></div>
       </div>
       <div class="topbar-actions">
         <div class="tabs">
-          <button class="tab-btn active" id="tabInventory" data-tab="inventory">Inventory</button>
-          <button class="tab-btn" id="tabLog" data-tab="log">Movement Log</button>
+          <button class="tab-btn active" id="tabInventory" data-tab="inventory">สินค้าคงคลัง</button>
+          <button class="tab-btn" id="tabLog" data-tab="log">ประวัติเบิก-รับ</button>
         </div>
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" class="search-input" id="searchInput" placeholder="Search items or SKU…">
+          <input type="text" class="search-input" id="searchInput" placeholder="ค้นหาชื่อสินค้าหรือรหัส SKU…">
         </div>
-        <button class="btn btn-ghost btn-icon" id="syncNowBtn" title="Reconnect">
+        <button class="btn btn-ghost btn-icon" id="syncNowBtn" title="เชื่อมต่อใหม่">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </button>
-        <button class="btn btn-ghost" id="lowStockToggle">Low stock only</button>
-        <button class="btn btn-ghost needs-staff" id="newTxnBtn">↕ New transaction</button>
-        <button class="btn btn-primary needs-staff" id="addItemBtn">+ Add item</button>
-        <button class="avatar-btn" id="accountBtn" style="display:none;" title="My account" aria-label="My account">?</button>
+        <button class="btn btn-ghost" id="lowStockToggle">เฉพาะสินค้าใกล้หมด</button>
+        <button class="btn btn-ghost needs-staff" id="newTxnBtn">↕ ทำรายการสต็อก</button>
+        <button class="btn btn-primary needs-staff" id="addItemBtn">+ เพิ่มสินค้า</button>
+        <button class="avatar-btn" id="accountBtn" style="display:none;" title="บัญชีของฉัน" aria-label="บัญชีของฉัน">?</button>
       </div>
     </div>
 
     <div class="stats">
       <div class="stat-card">
-        <div class="stat-label">Total items</div>
+        <div class="stat-label">สินค้าทั้งหมด</div>
         <div class="stat-value" id="statTotalItems">0</div>
-        <div class="stat-sub" id="statTotalUnits">0 units in stock</div>
+        <div class="stat-sub" id="statTotalUnits">0 หน่วยในสต็อก</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Inventory value</div>
+        <div class="stat-label">มูลค่าสต็อก</div>
         <div class="stat-value" id="statValue">฿0</div>
-        <div class="stat-sub">At current unit price</div>
+        <div class="stat-sub">คิดตามราคาต่อหน่วยปัจจุบัน</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Low stock</div>
+        <div class="stat-label">ใกล้หมดสต็อก</div>
         <div class="stat-value warn" id="statLow">0</div>
-        <div class="stat-sub">Below reorder threshold</div>
+        <div class="stat-sub">ต่ำกว่าจุดสั่งซื้อเพิ่ม</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Categories</div>
+        <div class="stat-label">หมวดหมู่</div>
         <div class="stat-value" id="statCats">0</div>
-        <div class="stat-sub">In use</div>
+        <div class="stat-sub">ที่ใช้งานอยู่</div>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
         <div>
-          <div class="panel-title">Inventory</div>
-          <div class="panel-sub" id="panelSub">Showing all items</div>
+          <div class="panel-title">สินค้าคงคลัง</div>
+          <div class="panel-sub" id="panelSub">แสดงสินค้าทั้งหมด</div>
         </div>
       </div>
       <table>
         <thead>
           <tr>
-            <th>Item</th>
-            <th>Category</th>
-            <th>Stock level</th>
-            <th>Quantity</th>
-            <th>Unit price</th>
-            <th>Location</th>
-            <th style="text-align:right">Actions</th>
+            <th>สินค้า</th>
+            <th>หมวดหมู่</th>
+            <th>ระดับสต็อก</th>
+            <th>จำนวน</th>
+            <th>ราคาต่อหน่วย</th>
+            <th>ที่เก็บ</th>
+            <th style="text-align:right">จัดการ</th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
       <div class="empty-state" id="emptyState" style="display:none;">
-        <p>No items match here yet.</p>
-        <button class="btn btn-primary" id="emptyAddBtn">+ Add your first item</button>
+        <p>ยังไม่มีสินค้าที่ตรงกับเงื่อนไข</p>
+        <button class="btn btn-primary" id="emptyAddBtn">+ เพิ่มสินค้าชิ้นแรก</button>
       </div>
     </div>
 
     <div class="panel" id="logPanel" style="display:none;">
       <div class="panel-head">
         <div>
-          <div class="panel-title">Movement Log</div>
-          <div class="panel-sub" id="logPanelSub">Every stock movement, most recent first</div>
+          <div class="panel-title">ประวัติการเบิก-รับสินค้า</div>
+          <div class="panel-sub" id="logPanelSub">ทุกการเคลื่อนไหวของสต็อก เรียงจากล่าสุด</div>
         </div>
       </div>
       <table>
         <thead>
           <tr>
-            <th>When</th>
-            <th>Item</th>
-            <th>Type</th>
-            <th>Change</th>
-            <th>Before → After</th>
-            <th>Reference / Reason</th>
-            <th>Recorded by</th>
-            <th style="text-align:right">Actions</th>
+            <th>เมื่อไร</th>
+            <th>สินค้า</th>
+            <th>ประเภท</th>
+            <th>เปลี่ยนแปลง</th>
+            <th>ก่อน → หลัง</th>
+            <th>อ้างอิง / เหตุผล</th>
+            <th>ผู้บันทึก</th>
+            <th style="text-align:right">จัดการ</th>
           </tr>
         </thead>
         <tbody id="logBody"></tbody>
       </table>
       <div class="empty-state" id="logEmptyState" style="display:none;">
-        <p>No stock movements recorded yet.</p>
-        <button class="btn btn-primary" id="logEmptyAddBtn">↕ Record a transaction</button>
+        <p>ยังไม่มีบันทึกการเคลื่อนไหวของสต็อก</p>
+        <button class="btn btn-primary" id="logEmptyAddBtn">↕ บันทึกรายการ</button>
       </div>
     </div>
   </main>
@@ -919,21 +943,21 @@
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title" id="modalTitle">Add item</div>
+      <div class="modal-title" id="modalTitle">เพิ่มสินค้า</div>
       <button class="modal-close" id="modalClose">✕</button>
     </div>
     <div class="form-grid">
       <div class="field">
-        <label for="fName">Item name</label>
-        <input type="text" id="fName" placeholder="e.g. MC4 Connector Pair">
+        <label for="fName">ชื่อสินค้า</label>
+        <input type="text" id="fName" placeholder="เช่น MC4 คอนเนกเตอร์ (คู่)">
       </div>
       <div class="field">
-        <label>Photo</label>
+        <label>รูปภาพ</label>
         <div class="photo-field">
-          <div class="photo-preview" id="photoPreview"><span>No photo yet</span></div>
+          <div class="photo-preview" id="photoPreview"><span>ยังไม่มีรูป</span></div>
           <div class="photo-actions">
-            <button type="button" class="btn btn-ghost btn-sm" id="photoChooseBtn">📷 Choose photo</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="photoRemoveBtn" style="display:none;">Remove</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="photoChooseBtn">📷 เลือกรูป</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="photoRemoveBtn" style="display:none;">ลบรูป</button>
             <div class="photo-hint" id="photoHint"></div>
           </div>
           <input type="file" id="photoInput" accept="image/*" style="display:none;">
@@ -941,54 +965,54 @@
       </div>
       <div class="form-row">
         <div class="field">
-          <label for="fSku">SKU</label>
-          <input type="text" id="fSku" placeholder="e.g. MC4-CP-06">
+          <label for="fSku">รหัสสินค้า (SKU)</label>
+          <input type="text" id="fSku" placeholder="เช่น MC4-CP-06">
         </div>
         <div class="field">
-          <label for="fCategory">Category</label>
+          <label for="fCategory">หมวดหมู่</label>
           <select id="fCategory"></select>
         </div>
       </div>
       <div class="form-row">
         <div class="field">
-          <label for="fQty">Quantity</label>
+          <label for="fQty">จำนวน</label>
           <input type="number" id="fQty" min="0" placeholder="0">
         </div>
         <div class="field">
-          <label for="fUnit">Unit</label>
-          <input type="text" id="fUnit" placeholder="pcs, m, set…">
+          <label for="fUnit">หน่วย</label>
+          <input type="text" id="fUnit" placeholder="ชิ้น, เมตร, ชุด…">
         </div>
       </div>
       <div class="form-row">
         <div class="field">
-          <label for="fThreshold">Reorder threshold</label>
+          <label for="fThreshold">จุดสั่งซื้อเพิ่ม</label>
           <input type="number" id="fThreshold" min="0" placeholder="0">
         </div>
         <div class="field">
-          <label for="fPrice">Unit price (฿)</label>
+          <label for="fPrice">ราคาต่อหน่วย (฿)</label>
           <input type="number" id="fPrice" min="0" step="0.01" placeholder="0.00">
         </div>
       </div>
       <div class="form-row">
         <div class="field">
-          <label for="fLocation">Location</label>
-          <input type="text" id="fLocation" placeholder="e.g. Warehouse A, Shelf 3">
+          <label for="fLocation">ที่เก็บ</label>
+          <input type="text" id="fLocation" placeholder="เช่น คลัง A ชั้น 3">
         </div>
         <div class="field">
-          <label for="fSupplier">Supplier</label>
-          <input type="text" id="fSupplier" placeholder="e.g. HelioParts Co.">
+          <label for="fSupplier">ผู้จำหน่าย</label>
+          <input type="text" id="fSupplier" placeholder="เช่น บริษัท เฮลิโอพาร์ท จำกัด">
         </div>
       </div>
       <div class="field">
-        <label for="fNotes">Notes</label>
-        <textarea id="fNotes" placeholder="Optional notes…"></textarea>
+        <label for="fNotes">หมายเหตุ</label>
+        <textarea id="fNotes" placeholder="หมายเหตุ (ถ้ามี)…"></textarea>
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-danger needs-admin" id="deleteBtn" style="display:none;">Delete item</button>
+      <button class="btn btn-danger needs-admin" id="deleteBtn" style="display:none;">ลบสินค้า</button>
       <div style="flex:1"></div>
-      <button class="btn btn-ghost" id="cancelBtn">Cancel</button>
-      <button class="btn btn-primary" id="saveBtn">Save item</button>
+      <button class="btn btn-ghost" id="cancelBtn">ยกเลิก</button>
+      <button class="btn btn-primary" id="saveBtn">บันทึกสินค้า</button>
     </div>
   </div>
 </div>
@@ -997,45 +1021,45 @@
 <div class="modal-overlay" id="txnOverlay">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title" id="txnModalTitle">New stock transaction</div>
+      <div class="modal-title" id="txnModalTitle">ทำรายการสต็อก</div>
       <button class="modal-close" id="txnModalClose">✕</button>
     </div>
     <div class="form-grid">
       <div class="field">
-        <label for="tItem">Item</label>
+        <label for="tItem">สินค้า</label>
         <select id="tItem"></select>
-        <div class="stock-hint" id="tStockHint">Current stock: —</div>
+        <div class="stock-hint" id="tStockHint">สต็อกปัจจุบัน: —</div>
       </div>
       <div class="form-row">
         <div class="field">
-          <label for="tType">Movement type</label>
+          <label for="tType">ประเภทรายการ</label>
           <select id="tType">
-            <option value="Issue">Issue (stock out)</option>
-            <option value="Receive">Receive (stock in)</option>
-            <option value="Return">Return (stock in)</option>
-            <option value="Adjustment">Adjustment (correction)</option>
+            <option value="Issue">เบิกออก (ตัดสต็อก)</option>
+            <option value="Receive">รับเข้า (เพิ่มสต็อก)</option>
+            <option value="Return">รับคืน (เพิ่มสต็อก)</option>
+            <option value="Adjustment">ปรับยอด (แก้ให้ตรงของจริง)</option>
           </select>
         </div>
         <div class="field">
-          <label for="tQty" id="tQtyLabel">Quantity</label>
+          <label for="tQty" id="tQtyLabel">จำนวน</label>
           <input type="number" id="tQty" min="1" step="1" placeholder="0">
         </div>
       </div>
-      <div class="field-error" id="tError">Quantity exceeds available stock.</div>
+      <div class="field-error" id="tError">จำนวนเกินกว่าสต็อกที่มี</div>
       <div class="field">
-        <label for="tReason">Reference / reason</label>
-        <input type="text" id="tReason" placeholder="e.g. Work order #482, damaged in transit…">
+        <label for="tReason">เลขที่อ้างอิง / เหตุผล</label>
+        <input type="text" id="tReason" placeholder="เช่น ใบสั่งงาน #482, ชำรุดระหว่างขนส่ง…">
       </div>
       <div class="field">
-        <label for="tPerson">Recorded by</label>
-        <input type="text" id="tPerson" placeholder="Your name">
+        <label for="tPerson">ผู้บันทึก</label>
+        <input type="text" id="tPerson" placeholder="ชื่อของคุณ">
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-danger needs-admin" id="txnDeleteBtn" style="display:none;">Delete record</button>
+      <button class="btn btn-danger needs-admin" id="txnDeleteBtn" style="display:none;">ลบรายการ</button>
       <div style="flex:1"></div>
-      <button class="btn btn-ghost" id="txnCancelBtn">Cancel</button>
-      <button class="btn btn-primary" id="txnSaveBtn">Confirm transaction</button>
+      <button class="btn btn-ghost" id="txnCancelBtn">ยกเลิก</button>
+      <button class="btn btn-primary" id="txnSaveBtn">ยืนยันรายการ</button>
     </div>
   </div>
 </div>
@@ -1044,24 +1068,24 @@
 <div class="modal-overlay" id="accountOverlay">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title">My account</div>
-      <button class="modal-close" id="acctClose" aria-label="Close">✕</button>
+      <div class="modal-title">บัญชีของฉัน</div>
+      <button class="modal-close" id="acctClose" aria-label="ปิด">✕</button>
     </div>
     <div class="acct-card">
       <div class="avatar-lg" id="acctAvatar">?</div>
       <div><div class="acct-email" id="acctEmail"></div><span class="role-badge" id="acctRole"></span></div>
     </div>
-    <div class="acct-section-title">Change my password</div>
+    <div class="acct-section-title">เปลี่ยนรหัสผ่านของฉัน</div>
     <div class="form-grid">
-      <div class="field"><label for="pwNew">New password (at least 8 characters)</label><input type="password" id="pwNew" autocomplete="new-password"></div>
-      <div class="field"><label for="pwNew2">Repeat new password</label><input type="password" id="pwNew2" autocomplete="new-password"></div>
+      <div class="field"><label for="pwNew">รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)</label><input type="password" id="pwNew" autocomplete="new-password"></div>
+      <div class="field"><label for="pwNew2">พิมพ์รหัสผ่านใหม่อีกครั้ง</label><input type="password" id="pwNew2" autocomplete="new-password"></div>
     </div>
     <div class="pw-msg" id="pwMsg"></div>
     <div class="modal-footer acct-footer">
-      <button class="btn btn-ghost needs-admin" id="acctUsersBtn">👥 Manage users</button>
+      <button class="btn btn-ghost needs-admin" id="acctUsersBtn">👥 จัดการผู้ใช้</button>
       <div style="flex:1"></div>
-      <button class="btn btn-ghost" id="pwSaveBtn">Change password</button>
-      <button class="btn btn-danger" id="acctSignOut">Sign out</button>
+      <button class="btn btn-ghost" id="pwSaveBtn">เปลี่ยนรหัสผ่าน</button>
+      <button class="btn btn-danger" id="acctSignOut">ออกจากระบบ</button>
     </div>
   </div>
 </div>
@@ -1070,18 +1094,18 @@
 <div class="modal-overlay" id="usersOverlay">
   <div class="modal" style="max-width:620px;">
     <div class="modal-head">
-      <div class="modal-title">Manage users</div>
-      <button class="modal-close" id="usersClose" aria-label="Close">✕</button>
+      <div class="modal-title">จัดการผู้ใช้</div>
+      <button class="modal-close" id="usersClose" aria-label="ปิด">✕</button>
     </div>
     <div class="users-help">
-      <strong>To add a person:</strong> Supabase → Authentication → Users → Add user → Create new user (tick “Auto Confirm User”).
-      They show up here as <em>Waiting for approval</em>. Tick <strong>Approved</strong> and choose a role.<br>
-      <strong>Admin</strong> everything · <strong>Staff</strong> add/edit items and move stock · <strong>Viewer</strong> look only.
+      <strong>วิธีเพิ่มคนใหม่:</strong> Supabase → Authentication → Users → Add user → Create new user (ติ๊ก “Auto Confirm User”)
+      คนนั้นจะปรากฏที่นี่ในสถานะ <em>รอการอนุมัติ</em> ให้ติ๊ก <strong>อนุมัติแล้ว</strong> และเลือกสิทธิ์<br>
+      <strong>ผู้ดูแลระบบ</strong> ทำได้ทุกอย่าง · <strong>พนักงาน</strong> เพิ่ม/แก้สินค้าและเบิก-รับสต็อกได้ · <strong>ดูอย่างเดียว</strong> ดูข้อมูลเท่านั้น
     </div>
     <div class="users-list" id="usersList"></div>
     <div class="modal-footer">
       <div style="flex:1"></div>
-      <button class="btn btn-ghost" id="usersDone">Done</button>
+      <button class="btn btn-ghost" id="usersDone">เสร็จสิ้น</button>
     </div>
   </div>
 </div>
@@ -1090,16 +1114,16 @@
 <div class="modal-overlay" id="itemViewOverlay">
   <div class="modal item-popup">
     <div class="modal-head">
-      <div class="modal-title" id="ipTitle">Item</div>
-      <button class="modal-close" id="ipClose" aria-label="Close">✕</button>
+      <div class="modal-title" id="ipTitle">สินค้า</div>
+      <button class="modal-close" id="ipClose" aria-label="ปิด">✕</button>
     </div>
     <div class="ip-photo" id="ipPhoto"></div>
     <div class="ip-grid" id="ipMeta"></div>
     <div class="modal-footer">
-      <button class="btn btn-ghost needs-staff" id="ipEdit">✎ Edit</button>
+      <button class="btn btn-ghost needs-staff" id="ipEdit">✎ แก้ไข</button>
       <div style="flex:1"></div>
-      <button class="btn btn-issue needs-staff" id="ipIssue">↓ Issue</button>
-      <button class="btn btn-receive needs-staff" id="ipReceive">↑ Receive</button>
+      <button class="btn btn-issue needs-staff" id="ipIssue">↓ เบิกออก</button>
+      <button class="btn btn-receive needs-staff" id="ipReceive">↑ รับเข้า</button>
     </div>
   </div>
 </div>
@@ -1108,14 +1132,14 @@
 <div class="modal-overlay" id="viewOverlay">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title">Movement details</div>
+      <div class="modal-title">รายละเอียดรายการ</div>
       <button class="modal-close" id="viewModalClose">✕</button>
     </div>
     <div class="form-grid" id="viewBody"></div>
     <div class="modal-footer">
       <div style="flex:1"></div>
-      <button class="btn btn-ghost" id="viewCloseBtn">Close</button>
-      <button class="btn btn-primary needs-staff" id="viewEditBtn">Edit this record</button>
+      <button class="btn btn-ghost" id="viewCloseBtn">ปิด</button>
+      <button class="btn btn-primary needs-staff" id="viewEditBtn">แก้ไขรายการนี้</button>
     </div>
   </div>
 </div>
@@ -1124,17 +1148,17 @@
 <div class="modal-overlay" id="catOverlay">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title">Manage categories</div>
+      <div class="modal-title">จัดการหมวดหมู่</div>
       <button class="modal-close" id="catModalClose">✕</button>
     </div>
     <div class="cat-manage-list" id="catManageList"></div>
     <div class="cat-add-row">
-      <input type="text" id="newCatInput" placeholder="New category name">
-      <button class="btn btn-primary" id="addCatBtn">+ Add</button>
+      <input type="text" id="newCatInput" placeholder="ชื่อหมวดหมู่ใหม่">
+      <button class="btn btn-primary" id="addCatBtn">+ เพิ่ม</button>
     </div>
     <div class="modal-footer">
       <div style="flex:1"></div>
-      <button class="btn btn-ghost" id="catDoneBtn">Done</button>
+      <button class="btn btn-ghost" id="catDoneBtn">เสร็จสิ้น</button>
     </div>
   </div>
 </div>
@@ -1144,17 +1168,19 @@
 <script>
 (function(){
   const DEFAULT_CATEGORIES = [
-    "Solar Panels",
-    "Inverters",
-    "Charge Controllers",
-    "Batteries",
-    "Mounting Hardware",
-    "Cables & Connectors",
-    "Junction Boxes",
-    "Monitoring Devices",
-    "Miscellaneous"
+    "แผงโซลาร์เซลล์",
+    "อินเวอร์เตอร์",
+    "ชาร์จคอนโทรลเลอร์",
+    "แบตเตอรี่",
+    "อุปกรณ์ยึดติดตั้ง",
+    "สายไฟและคอนเนกเตอร์",
+    "กล่องต่อสาย",
+    "อุปกรณ์มอนิเตอร์",
+    "อื่นๆ"
   ];
   const MOVE_TYPES = ["Issue", "Receive", "Return", "Adjustment"];
+  const TYPE_LABELS = { Issue: 'เบิกออก', Receive: 'รับเข้า', Return: 'รับคืน', Adjustment: 'ปรับยอด' };
+  function typeLabel(t){ return TYPE_LABELS[t] || t; }
 
   // ============================================================
   // SUPABASE SETUP — do this before deploying
@@ -1200,17 +1226,17 @@
   let txnPresetItemId = null;
 
   const seedData = () => ([
-    { id: cryptoId(), name: "Monocrystalline Panel 400W", sku: "PNL-MC-400", category: "Solar Panels", qty: 18, unit: "pcs", threshold: 10, price: 6800.00, location: "Warehouse A · Rack 1", supplier: "HelioSource", notes: "" },
-    { id: cryptoId(), name: "Hybrid Inverter 5kW", sku: "INV-HY-5K", category: "Inverters", qty: 4, unit: "pcs", threshold: 5, price: 22500.00, location: "Warehouse A · Rack 4", supplier: "VoltCore", notes: "" },
-    { id: cryptoId(), name: "MPPT Charge Controller 60A", sku: "CC-MPPT-60", category: "Charge Controllers", qty: 12, unit: "pcs", threshold: 8, price: 3400.00, location: "Warehouse B · Bin 2", supplier: "SunTrack", notes: "" },
-    { id: cryptoId(), name: "LiFePO4 Battery 100Ah", sku: "BAT-LFP-100", category: "Batteries", qty: 6, unit: "pcs", threshold: 6, price: 14500.00, location: "Warehouse B · Bin 5", supplier: "CellWorks", notes: "" },
-    { id: cryptoId(), name: "MC4 Connector Pair", sku: "MC4-CP-06", category: "Cables & Connectors", qty: 240, unit: "pairs", threshold: 100, price: 45.00, location: "Warehouse A · Drawer 3", supplier: "HelioParts Co.", notes: "" },
-    { id: cryptoId(), name: "Solar DC Cable 4mm² (Red)", sku: "CBL-DC4-R", category: "Cables & Connectors", qty: 85, unit: "m", threshold: 50, price: 32.00, location: "Warehouse A · Drawer 4", supplier: "HelioParts Co.", notes: "" },
-    { id: cryptoId(), name: "Tilt-Adjustable Roof Mount", sku: "MNT-TILT-01", category: "Mounting Hardware", qty: 22, unit: "sets", threshold: 15, price: 1200.00, location: "Warehouse A · Rack 2", supplier: "FrameWorks", notes: "" },
-    { id: cryptoId(), name: "Ground Mount Rail 2.4m", sku: "MNT-RAIL-24", category: "Mounting Hardware", qty: 9, unit: "pcs", threshold: 12, price: 980.00, location: "Warehouse A · Rack 3", supplier: "FrameWorks", notes: "Reorder soon" },
-    { id: cryptoId(), name: "PV Junction Box (IP68)", sku: "JB-IP68-01", category: "Junction Boxes", qty: 30, unit: "pcs", threshold: 15, price: 240.00, location: "Warehouse B · Bin 1", supplier: "SealTech", notes: "" },
-    { id: cryptoId(), name: "WiFi Solar Monitor Dongle", sku: "MON-WIFI-02", category: "Monitoring Devices", qty: 3, unit: "pcs", threshold: 5, price: 1650.00, location: "Warehouse B · Bin 7", supplier: "GridEye", notes: "" },
-    { id: cryptoId(), name: "Cable Ties UV-Resistant (100pk)", sku: "MISC-TIE-100", category: "Miscellaneous", qty: 40, unit: "packs", threshold: 20, price: 145.00, location: "Warehouse A · Drawer 6", supplier: "HelioParts Co.", notes: "" }
+    { id: cryptoId(), name: "แผงโซลาร์เซลล์ โมโนคริสตัลไลน์ 400W", sku: "PNL-MC-400", category: "แผงโซลาร์เซลล์", qty: 18, unit: "แผง", threshold: 10, price: 6800.00, location: "คลัง A · ชั้น 1", supplier: "เฮลิโอซอร์ส", notes: "" },
+    { id: cryptoId(), name: "อินเวอร์เตอร์ไฮบริด 5kW", sku: "INV-HY-5K", category: "อินเวอร์เตอร์", qty: 4, unit: "เครื่อง", threshold: 5, price: 22500.00, location: "คลัง A · ชั้น 4", supplier: "โวลต์คอร์", notes: "" },
+    { id: cryptoId(), name: "MPPT ชาร์จคอนโทรลเลอร์ 60A", sku: "CC-MPPT-60", category: "ชาร์จคอนโทรลเลอร์", qty: 12, unit: "ตัว", threshold: 8, price: 3400.00, location: "คลัง B · ช่อง 2", supplier: "ซันแทรค", notes: "" },
+    { id: cryptoId(), name: "แบตเตอรี่ LiFePO4 100Ah", sku: "BAT-LFP-100", category: "แบตเตอรี่", qty: 6, unit: "ลูก", threshold: 6, price: 14500.00, location: "คลัง B · ช่อง 5", supplier: "เซลล์เวิร์คส์", notes: "" },
+    { id: cryptoId(), name: "MC4 คอนเนกเตอร์ (คู่)", sku: "MC4-CP-06", category: "สายไฟและคอนเนกเตอร์", qty: 240, unit: "คู่", threshold: 100, price: 45.00, location: "คลัง A · ลิ้นชัก 3", supplier: "เฮลิโอพาร์ท", notes: "" },
+    { id: cryptoId(), name: "สายไฟโซลาร์ DC 4 ตร.มม. (สีแดง)", sku: "CBL-DC4-R", category: "สายไฟและคอนเนกเตอร์", qty: 85, unit: "เมตร", threshold: 50, price: 32.00, location: "คลัง A · ลิ้นชัก 4", supplier: "เฮลิโอพาร์ท", notes: "" },
+    { id: cryptoId(), name: "ขาตั้งหลังคาปรับองศาได้", sku: "MNT-TILT-01", category: "อุปกรณ์ยึดติดตั้ง", qty: 22, unit: "ชุด", threshold: 15, price: 1200.00, location: "คลัง A · ชั้น 2", supplier: "เฟรมเวิร์คส์", notes: "" },
+    { id: cryptoId(), name: "รางติดตั้งพื้นดิน 2.4 ม.", sku: "MNT-RAIL-24", category: "อุปกรณ์ยึดติดตั้ง", qty: 9, unit: "เส้น", threshold: 12, price: 980.00, location: "คลัง A · ชั้น 3", supplier: "เฟรมเวิร์คส์", notes: "ควรสั่งเพิ่ม" },
+    { id: cryptoId(), name: "กล่องต่อสาย PV (IP68)", sku: "JB-IP68-01", category: "กล่องต่อสาย", qty: 30, unit: "กล่อง", threshold: 15, price: 240.00, location: "คลัง B · ช่อง 1", supplier: "ซีลเทค", notes: "" },
+    { id: cryptoId(), name: "ดองเกิล WiFi มอนิเตอร์ระบบโซลาร์", sku: "MON-WIFI-02", category: "อุปกรณ์มอนิเตอร์", qty: 3, unit: "ชิ้น", threshold: 5, price: 1650.00, location: "คลัง B · ช่อง 7", supplier: "กริดอาย", notes: "" },
+    { id: cryptoId(), name: "เคเบิลไทด์ทนรังสี UV (แพ็ค 100)", sku: "MISC-TIE-100", category: "อื่นๆ", qty: 40, unit: "แพ็ค", threshold: 20, price: 145.00, location: "คลัง A · ลิ้นชัก 6", supplier: "เฮลิโอพาร์ท", notes: "" }
   ]);
 
   function cryptoId(){
@@ -1374,10 +1400,10 @@
     const banner = document.getElementById('publishBanner');
 
     const labels = {
-      connecting: ['Connecting…', 'var(--gold)'],
-      online: ['Live — synced via Supabase', 'var(--teal)'],
-      offline: ['Offline — using local sample data', 'var(--red)'],
-      unconfigured: ['Not connected to Supabase', 'var(--red)']
+      connecting: ['กำลังเชื่อมต่อ…', 'var(--gold)'],
+      online: ['ออนไลน์ — ซิงก์ผ่าน Supabase', 'var(--teal)'],
+      offline: ['ออฟไลน์ — ใช้ข้อมูลตัวอย่างชั่วคราว', 'var(--red)'],
+      unconfigured: ['ยังไม่ได้เชื่อมต่อ Supabase', 'var(--red)']
     };
     const [text, color] = labels[connectionState] || labels.connecting;
     if (el) el.textContent = text;
@@ -1385,10 +1411,10 @@
 
     if (footerNote){
       footerNote.textContent = connectionState === 'online'
-        ? (currentUser ? 'Signed in as ' + currentUser.email + ' (' + roleLabel(currentRole) + '). ' : '') + 'Every change is saved instantly and shared with the whole team in real time.'
+        ? (currentUser ? 'เข้าสู่ระบบเป็น ' + currentUser.email + ' (' + roleLabel(currentRole) + ') ' : '') + 'ทุกการเปลี่ยนแปลงถูกบันทึกทันทีและแสดงให้ทั้งทีมเห็นแบบเรียลไทม์'
         : connectionState === 'unconfigured'
-          ? 'Add your Supabase URL and anon key in the script to connect this app to a live, shared database.'
-          : 'Working from local sample data only — changes here won\'t be saved or shared until Supabase is connected.';
+          ? 'ใส่ Supabase URL และ anon key ในสคริปต์ เพื่อเชื่อมแอปกับฐานข้อมูลที่ใช้ร่วมกัน'
+          : 'ตอนนี้ใช้ข้อมูลตัวอย่างชั่วคราว — การแก้ไขจะไม่ถูกบันทึกหรือแชร์จนกว่าจะเชื่อมต่อ Supabase';
     }
 
     if (banner){
@@ -1399,16 +1425,16 @@
         const textEl = banner.querySelector('span');
         const hintEl = banner.querySelector('.publish-banner-hint');
         if (connectionState === 'unconfigured'){
-          if (textEl) textEl.textContent = '⚠ Supabase isn\'t configured yet — nothing will be saved.';
-          if (hintEl) hintEl.textContent = 'Set SUPABASE_URL and SUPABASE_ANON_KEY near the top of the script, using the values from your Supabase project\'s API settings.';
+          if (textEl) textEl.textContent = '⚠ ยังไม่ได้ตั้งค่า Supabase — จะไม่มีการบันทึกข้อมูล';
+          if (hintEl) hintEl.textContent = 'ตั้งค่า SUPABASE_URL และ SUPABASE_ANON_KEY ที่ด้านบนของสคริปต์ โดยใช้ค่าจากหน้า API settings ของโปรเจกต์ Supabase';
         } else {
-          if (textEl) textEl.textContent = '⚠ Can\'t reach Supabase right now — working offline with sample data.';
+          if (textEl) textEl.textContent = '⚠ ติดต่อ Supabase ไม่ได้ในขณะนี้ — กำลังใช้ข้อมูลตัวอย่างแบบออฟไลน์';
           if (hintEl){
             const missingTables = /PGRST205|42P01|schema cache|does not exist|Could not find the table/i.test(lastLoadError);
             hintEl.textContent = (missingTables
-              ? 'The database tables don\'t exist yet — open Supabase → SQL Editor, paste in supabase-schema.sql and click Run, then refresh. '
-              : 'Check your internet connection and that the Supabase project is active, then refresh. ')
-              + (lastLoadError ? '(Error: ' + lastLoadError + ')' : '');
+              ? 'ยังไม่มีตารางในฐานข้อมูล — เปิด Supabase → SQL Editor วางไฟล์ supabase-schema.sql แล้วกด Run จากนั้นรีเฟรชหน้านี้ '
+              : 'ตรวจสอบอินเทอร์เน็ตและดูว่าโปรเจกต์ Supabase ยังทำงานอยู่ แล้วรีเฟรชหน้านี้ ')
+              + (lastLoadError ? '(ข้อผิดพลาด: ' + lastLoadError + ')' : '');
           }
         }
       }
@@ -1431,7 +1457,7 @@
     const allEntries = ["All", ...categories];
     navList.innerHTML = allEntries.map(cat => `
       <li class="nav-item ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
-        <div class="nav-item-left"><span class="dot"></span><span class="label">${escapeHtml(cat)}</span></div>
+        <div class="nav-item-left"><span class="dot"></span><span class="label">${cat === 'All' ? 'ทั้งหมด' : escapeHtml(cat)}</span></div>
         <span class="nav-count">${counts[cat] || 0}</span>
       </li>
     `).join('');
@@ -1476,16 +1502,16 @@
       const count = categoryItemCount(c);
       return `
       <div class="cat-manage-row" data-cat="${escapeHtml(c)}" draggable="true">
-        <span class="cat-drag-handle" title="Drag to reorder">
+        <span class="cat-drag-handle" title="ลากเพื่อจัดลำดับ">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg>
         </span>
         <div class="cat-reorder-btns">
-          <button class="cat-reorder-btn" data-action="move-up" title="Move up" ${idx === 0 ? 'disabled' : ''}>▲</button>
-          <button class="cat-reorder-btn" data-action="move-down" title="Move down" ${idx === categories.length - 1 ? 'disabled' : ''}>▼</button>
+          <button class="cat-reorder-btn" data-action="move-up" title="เลื่อนขึ้น" ${idx === 0 ? 'disabled' : ''}>▲</button>
+          <button class="cat-reorder-btn" data-action="move-down" title="เลื่อนลง" ${idx === categories.length - 1 ? 'disabled' : ''}>▼</button>
         </div>
         <input type="text" class="cat-rename-input" value="${escapeHtml(c)}" data-original="${escapeHtml(c)}">
-        <span class="cat-manage-count">${count} item${count === 1 ? '' : 's'}</span>
-        <button class="icon-btn" data-action="delete-cat" title="Delete category">
+        <span class="cat-manage-count">${count} รายการ</span>
+        <button class="icon-btn" data-action="delete-cat" title="ลบหมวดหมู่">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         </button>
       </div>`;
@@ -1554,7 +1580,7 @@
   async function renameCategory(oldName, newName){
     if (!newName || newName === oldName){ renderCategoryManager(); return; }
     if (categories.some(c => c.toLowerCase() === newName.toLowerCase() && c !== oldName)){
-      showToast('A category with that name already exists');
+      showToast('มีหมวดหมู่ชื่อนี้อยู่แล้ว');
       renderCategoryManager();
       return;
     }
@@ -1563,19 +1589,19 @@
       // items.category has an ON UPDATE CASCADE foreign key to categories.name,
       // so renaming here updates every item that referenced it automatically.
       const { error } = await db.from('categories').update({ name: newName }).eq('name', oldName);
-      if (error){ showToast('Could not rename — try again'); renderCategoryManager(); return; }
+      if (error){ showToast('เปลี่ยนชื่อไม่สำเร็จ — ลองอีกครั้ง'); renderCategoryManager(); return; }
     } else {
       categories = categories.map(c => c === oldName ? newName : c);
       items.forEach(i => { if (i.category === oldName) i.category = newName; });
     }
-    showToast(`Renamed to "${newName}"`);
+    showToast(`เปลี่ยนชื่อเป็น "${newName}" แล้ว`);
   }
 
   function startDeleteCategory(name){
-    if (categories.length <= 1){ showToast('You need at least one category'); return; }
+    if (categories.length <= 1){ showToast('ต้องมีหมวดหมู่อย่างน้อยหนึ่งหมวด'); return; }
     const count = categoryItemCount(name);
     if (count === 0){
-      if (confirm(`Delete empty category "${name}"?`)) finalizeDeleteCategory(name, null);
+      if (confirm(`ลบหมวดหมู่ที่ไม่มีสินค้า "${name}" ใช่ไหม?`)) finalizeDeleteCategory(name, null);
       return;
     }
     const rows = document.querySelectorAll('.cat-manage-row');
@@ -1585,10 +1611,10 @@
     const others = categories.filter(c => c !== name);
     row.innerHTML = `
       <div class="cat-reassign">
-        <span>Move ${count} item${count === 1 ? '' : 's'} to:</span>
+        <span>ย้ายสินค้า ${count} รายการไปยัง:</span>
         <select class="cat-reassign-select">${others.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}</select>
-        <button class="btn btn-ghost btn-sm cat-reassign-cancel" type="button">Cancel</button>
-        <button class="btn btn-danger btn-sm cat-reassign-confirm" type="button">Delete &amp; move</button>
+        <button class="btn btn-ghost btn-sm cat-reassign-cancel" type="button">ยกเลิก</button>
+        <button class="btn btn-danger btn-sm cat-reassign-confirm" type="button">ลบและย้าย</button>
       </div>`;
     row.querySelector('.cat-reassign-cancel').addEventListener('click', renderCategoryManager);
     row.querySelector('.cat-reassign-confirm').addEventListener('click', () => {
@@ -1602,17 +1628,17 @@
     if (db){
       if (target){
         const { error: reassignErr } = await db.from('items').update({ category: target }).eq('category', name);
-        if (reassignErr){ showToast('Could not move those items — category not deleted'); return; }
+        if (reassignErr){ showToast('ย้ายสินค้าไม่สำเร็จ — ยังไม่ได้ลบหมวดหมู่'); return; }
       }
       const { error } = await db.from('categories').delete().eq('name', name);
-      if (error){ showToast('Could not delete — it may still have items in it'); renderCategoryManager(); return; }
+      if (error){ showToast('ลบไม่สำเร็จ — อาจยังมีสินค้าอยู่ในหมวดนี้'); renderCategoryManager(); return; }
     } else {
       if (target) items.forEach(i => { if (i.category === name) i.category = target; });
       categories = categories.filter(c => c !== name);
     }
     renderCategoryManager();
     render();
-    showToast(`Deleted "${name}"`);
+    showToast(`ลบ "${name}" แล้ว`);
   }
 
   async function addCategory(){
@@ -1620,19 +1646,19 @@
     const name = input.value.trim();
     if (!name) return;
     if (categories.some(c => c.toLowerCase() === name.toLowerCase())){
-      showToast('That category already exists');
+      showToast('มีหมวดหมู่นี้อยู่แล้ว');
       return;
     }
     input.value = '';
     if (db){
       const { error } = await db.from('categories').insert({ name, sort_order: categories.length });
-      if (error){ showToast('Could not add that category'); return; }
+      if (error){ showToast('เพิ่มหมวดหมู่ไม่สำเร็จ'); return; }
     } else {
       categories.push(name);
       renderCategoryManager();
       render();
     }
-    showToast(`Added "${name}"`);
+    showToast(`เพิ่ม "${name}" แล้ว`);
   }
 
   document.getElementById('manageCatBtn').addEventListener('click', openCategoryManager);
@@ -1654,7 +1680,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('Backup downloaded');
+    showToast('ดาวน์โหลดไฟล์สำรองแล้ว');
   }
 
   function chunk(arr, n){
@@ -1670,11 +1696,11 @@
     if (!can('admin')){ deny(); return; }
     if (!file) return;
     if (!db || connectionState !== 'online'){
-      showToast('Connect to Supabase first (no red banner), then import');
+      showToast('ต้องเชื่อมต่อ Supabase ให้ได้ก่อน (ไม่มีแถบสีแดง) แล้วค่อยนำเข้า');
       return;
     }
     let text;
-    try{ text = await file.text(); }catch(e){ showToast('Could not read that file'); return; }
+    try{ text = await file.text(); }catch(e){ showToast('อ่านไฟล์นั้นไม่ได้'); return; }
 
     let data = null;
     try{
@@ -1687,7 +1713,7 @@
       }
     }catch(e){ data = null; }
     if (!data || !Array.isArray(data.items) || data.items.length === 0){
-      showToast('No saved SLT Stock data found in that file');
+      showToast('ไม่พบข้อมูล SLT Stock ที่บันทึกไว้ในไฟล์นั้น');
       return;
     }
 
@@ -1719,7 +1745,7 @@
     });
     const newCats = catNames.filter(n => !categories.includes(n));
 
-    if (!confirm(`Import ${impItems.length} items, ${impMoves.length} movement records and ${newCats.length} new categories from "${file.name}"?\n\nItems with the same ID are overwritten. Nothing else is changed.`)) return;
+    if (!confirm(`นำเข้าสินค้า ${impItems.length} รายการ ประวัติเบิก-รับ ${impMoves.length} รายการ และหมวดหมู่ใหม่ ${newCats.length} หมวด จากไฟล์ "${file.name}" ใช่ไหม?\n\nสินค้าที่มีรหัสเดียวกันจะถูกเขียนทับ ส่วนอื่นไม่เปลี่ยนแปลง`)) return;
 
     try{
       if (newCats.length){
@@ -1736,19 +1762,19 @@
       }
     }catch(e){
       console.error('Import failed', e);
-      showToast('Import stopped: ' + (e.message || 'database error'));
+      showToast('นำเข้าหยุดกลางคัน: ' + (e.message || 'ฐานข้อมูลผิดพลาด'));
       return;
     }
 
     // the sample items the app adds to a brand-new empty database are usually unwanted once real data arrives
     const others = items.filter(i => !impIds.has(i.id));
-    if (others.length && confirm(`The database also contains ${others.length} other item(s) (most likely the built-in sample items).\n\nDelete them so only your imported data remains?`)){
+    if (others.length && confirm(`ในฐานข้อมูลยังมีสินค้าอื่นอีก ${others.length} รายการ (น่าจะเป็นสินค้าตัวอย่างที่ระบบใส่ไว้)\n\nต้องการลบทิ้งให้เหลือเฉพาะข้อมูลที่นำเข้าใช่ไหม?`)){
       const { error } = await db.from('items').delete().in('id', others.map(i => i.id));
-      if (error) showToast('Imported, but could not remove the other items');
+      if (error) showToast('นำเข้าแล้ว แต่ลบสินค้าอื่นไม่สำเร็จ');
     }
 
     await loadData();
-    showToast(`Imported ${impItems.length} items and ${impMoves.length} movement records`);
+    showToast(`นำเข้าสินค้า ${impItems.length} รายการ และประวัติ ${impMoves.length} รายการแล้ว`);
   }
 
   document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
@@ -1770,7 +1796,7 @@
       const cls = i < filled ? (level === 'crit' ? 'fill-crit' : level === 'low' ? 'fill-low' : 'fill-ok') : '';
       html += `<div class="charge-seg ${cls}"></div>`;
     }
-    const label = level === 'crit' ? (qty <= 0 ? 'Out of stock' : 'Reorder now') : level === 'low' ? 'Getting low' : 'In stock';
+    const label = level === 'crit' ? (qty <= 0 ? 'สินค้าหมด' : 'ควรสั่งเพิ่ม') : level === 'low' ? 'ใกล้หมด' : 'มีสต็อก';
     return { html, pct: Math.round(ratio*100), level, label };
   }
 
@@ -1796,22 +1822,22 @@
     if (activeTab === 'inventory'){
       invPanel.style.display = '';
       logPanel.style.display = 'none';
-      searchInput.placeholder = 'Search items or SKU…';
+      searchInput.placeholder = 'ค้นหาชื่อสินค้าหรือรหัส SKU…';
       document.getElementById('pageTitle').innerHTML = activeCategory === 'All'
-        ? 'All <span class="accent">Stock</span>'
+        ? 'สินค้า<span class="accent">ทั้งหมด</span>'
         : `${escapeHtml(activeCategory)}`;
       renderInventory();
     } else {
       invPanel.style.display = 'none';
       logPanel.style.display = '';
-      searchInput.placeholder = 'Search movement log…';
-      document.getElementById('pageTitle').innerHTML = 'Movement <span class="accent">Log</span>';
+      searchInput.placeholder = 'ค้นหาในประวัติเบิก-รับ…';
+      document.getElementById('pageTitle').innerHTML = 'ประวัติ<span class="accent">เบิก-รับ</span>';
       renderLog();
     }
 
     // stats (always computed over full item set)
     document.getElementById('statTotalItems').textContent = items.length;
-    document.getElementById('statTotalUnits').textContent = items.reduce((a,i)=>a+Number(i.qty||0),0).toLocaleString() + ' units in stock';
+    document.getElementById('statTotalUnits').textContent = items.reduce((a,i)=>a+Number(i.qty||0),0).toLocaleString('th-TH') + ' หน่วยในสต็อก';
     document.getElementById('statValue').textContent = fmtMoney(items.reduce((a,i)=>a + Number(i.qty||0)*Number(i.price||0), 0));
     document.getElementById('statLow').textContent = items.filter(i => i.qty <= i.threshold).length;
     document.getElementById('statCats').textContent = new Set(items.map(i=>i.category)).size;
@@ -1821,7 +1847,7 @@
     const filtered = getFiltered();
     const tbody = document.getElementById('tableBody');
     const empty = document.getElementById('emptyState');
-    document.getElementById('panelSub').textContent = `Showing ${filtered.length} of ${items.length} items`;
+    document.getElementById('panelSub').textContent = `แสดง ${filtered.length} จาก ${items.length} รายการ`;
 
     if (filtered.length === 0){
       tbody.innerHTML = '';
@@ -1833,7 +1859,7 @@
         return `
         <tr data-id="${i.id}">
           <td>
-            <button type="button" class="item-link" data-action="view-item" data-id="${i.id}" title="Click to see photo and details">
+            <button type="button" class="item-link" data-action="view-item" data-id="${i.id}" title="คลิกเพื่อดูรูปและรายละเอียด">
               ${i.imageUrl
                 ? `<img class="item-thumb" src="${escapeHtml(i.imageUrl)}" alt="" loading="lazy">`
                 : `<span class="item-thumb empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`}
@@ -1860,16 +1886,16 @@
           <td style="color:var(--text-dim); font-size:12.5px;">${escapeHtml(i.location || '—')}</td>
           <td>
             <div class="row-actions">
-              <button class="row-btn row-btn-issue needs-staff" data-action="issue" data-id="${i.id}" title="Issue stock (take out)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>Issue
+              <button class="row-btn row-btn-issue needs-staff" data-action="issue" data-id="${i.id}" title="เบิกสินค้าออก (ตัดสต็อก)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>เบิกออก
               </button>
-              <button class="row-btn row-btn-receive needs-staff" data-action="receive" data-id="${i.id}" title="Receive stock (add in)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Receive
+              <button class="row-btn row-btn-receive needs-staff" data-action="receive" data-id="${i.id}" title="รับสินค้าเข้า (เพิ่มสต็อก)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>รับเข้า
               </button>
-              <button class="icon-btn needs-staff" data-action="edit" data-id="${i.id}" title="Edit">
+              <button class="icon-btn needs-staff" data-action="edit" data-id="${i.id}" title="แก้ไข">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
               </button>
-              <button class="icon-btn needs-admin" data-action="delete" data-id="${i.id}" title="Delete">
+              <button class="icon-btn needs-admin" data-action="delete" data-id="${i.id}" title="ลบ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
               </button>
             </div>
@@ -1895,14 +1921,14 @@
 
   function fmtTimestamp(ts){
     const d = new Date(ts);
-    return d.toLocaleString(undefined, { month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    return d.toLocaleString('th-TH', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
   }
 
   function renderLog(){
     const filtered = getFilteredMovements();
     const tbody = document.getElementById('logBody');
     const empty = document.getElementById('logEmptyState');
-    document.getElementById('logPanelSub').textContent = `${filtered.length} of ${movements.length} movements`;
+    document.getElementById('logPanelSub').textContent = `${filtered.length} จาก ${movements.length} รายการ`;
 
     if (filtered.length === 0){
       tbody.innerHTML = '';
@@ -1922,20 +1948,20 @@
             <div class="item-name" style="font-size:13px;">${escapeHtml(m.itemName)}</div>
             <div class="item-sku">${escapeHtml(m.sku || '—')}</div>
           </td>
-          <td><span class="move-badge ${badgeClass}">${escapeHtml(m.type)}</span></td>
+          <td><span class="move-badge ${badgeClass}">${escapeHtml(typeLabel(m.type))}</span></td>
           <td class="${deltaClass}">${deltaLabel} ${escapeHtml(m.unit || '')}</td>
           <td class="qty-cell" style="color:var(--text-dim);">${m.before} → ${m.after}</td>
           <td style="font-size:12.5px; color:var(--text-dim);">${escapeHtml(m.reason || '—')}</td>
           <td style="font-size:12.5px; color:var(--text-dim);">${escapeHtml(m.person || '—')}</td>
           <td>
             <div class="row-actions">
-              <button class="icon-btn" data-action="view-move" data-id="${m.id}" title="View details">
+              <button class="icon-btn" data-action="view-move" data-id="${m.id}" title="ดูรายละเอียด">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
-              <button class="icon-btn needs-staff" data-action="edit-move" data-id="${m.id}" title="Edit record">
+              <button class="icon-btn needs-staff" data-action="edit-move" data-id="${m.id}" title="แก้ไขรายการ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
               </button>
-              <button class="icon-btn needs-admin" data-action="delete-move" data-id="${m.id}" title="Delete record">
+              <button class="icon-btn needs-admin" data-action="delete-move" data-id="${m.id}" title="ลบรายการ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
               </button>
             </div>
@@ -1968,15 +1994,15 @@
     if (!can('admin')){ deny(); return; }
     const it = items.find(i => i.id === id);
     if (!it) return;
-    if (!confirm(`Delete "${it.name}"? This can't be undone.`)) return;
+    if (!confirm(`ลบสินค้า "${it.name}" ใช่ไหม? ลบแล้วกู้คืนไม่ได้`)) return;
     if (db){
       const { error } = await db.from('items').delete().eq('id', id);
-      if (error){ showToast('Could not delete item'); return; }
+      if (error){ showToast('ลบสินค้าไม่สำเร็จ'); return; }
     } else {
       items = items.filter(i => i.id !== id);
       render();
     }
-    showToast('Item deleted');
+    showToast('ลบสินค้าแล้ว');
   }
 
   // ---------- Modal ----------
@@ -1991,7 +2017,7 @@
   function openModal(id){
     editingId = id || null;
     const isEdit = !!id;
-    document.getElementById('modalTitle').textContent = isEdit ? 'Edit item' : 'Add item';
+    document.getElementById('modalTitle').textContent = isEdit ? 'แก้ไขสินค้า' : 'เพิ่มสินค้า';
     document.getElementById('deleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
     refreshCategorySelect();
     modalItemId = isEdit ? id : cryptoId();
@@ -2030,7 +2056,7 @@
   async function saveItem(){
     if (!can('staff')){ deny(); return; }
     const name = document.getElementById('fName').value.trim();
-    if (!name){ showToast('Item name is required'); return; }
+    if (!name){ showToast('กรุณากรอกชื่อสินค้า'); return; }
 
     const data = {
       name,
@@ -2048,7 +2074,7 @@
     const saveBtn = document.getElementById('saveBtn');
     const saveLabel = saveBtn.textContent;
     saveBtn.disabled = true;
-    saveBtn.textContent = 'Saving…';
+    saveBtn.textContent = 'กำลังบันทึก…';
     try{
       if (modalImage.pending) await modalImage.pending;   // a big photo may still be shrinking
       const id = editingId || modalItemId || cryptoId();
@@ -2060,7 +2086,7 @@
         if (modalImage.blob){
           if (db){
             try{ imageUrl = await uploadItemImage(id, modalImage.blob); }
-            catch(e){ showToast('Photo upload failed: ' + (e.message || 'storage error') + ' — nothing was saved'); return; }
+            catch(e){ showToast('อัปโหลดรูปไม่สำเร็จ: ' + (e.message || 'พื้นที่เก็บรูปผิดพลาด') + ' — ยังไม่ได้บันทึกอะไร'); return; }
           } else {
             imageUrl = URL.createObjectURL(modalImage.blob);   // sample mode: kept for this session only
           }
@@ -2070,13 +2096,13 @@
         // upsert covers both "normal edit" and "someone else deleted this
         // item while I was editing it" — either way, this writes it back.
         const { error } = await db.from('items').upsert(itemToRow({ id, ...data, imageUrl }));
-        if (error){ showToast('Could not save item'); return; }
+        if (error){ showToast('บันทึกสินค้าไม่สำเร็จ'); return; }
         if (oldUrl && oldUrl !== imageUrl) removeImageByUrl(oldUrl);
       } else {
         if (existing) Object.assign(existing, data, { imageUrl }); else items.push({ id, ...data, imageUrl });
         render();
       }
-      showToast(editingId ? 'Item updated' : 'Item added');
+      showToast(editingId ? 'แก้ไขสินค้าแล้ว' : 'เพิ่มสินค้าแล้ว');
       closeModal();
     } finally {
       saveBtn.disabled = false;
@@ -2103,7 +2129,7 @@
         ctx.drawImage(img, 0, 0, w, h);
         c.toBlob(b => { URL.revokeObjectURL(url); resolve(b || file); }, 'image/jpeg', quality);
       };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file is not a readable picture')); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('ไฟล์นี้ไม่ใช่รูปภาพที่อ่านได้')); };
       img.src = url;
     });
   }
@@ -2141,13 +2167,13 @@
     const removeBtn = document.getElementById('photoRemoveBtn');
     const hint = document.getElementById('photoHint');
     const shown = modalImage.previewUrl || (modalImage.remove ? null : modalImage.existingUrl);
-    box.innerHTML = shown ? '<img alt="Item photo" src="' + escapeHtml(shown) + '">' : '<span>No photo yet</span>';
+    box.innerHTML = shown ? '<img alt="รูปสินค้า" src="' + escapeHtml(shown) + '">' : '<span>ยังไม่มีรูป</span>';
     removeBtn.style.display = shown ? 'inline-flex' : 'none';
     chooseBtn.disabled = !imagesSupported;
-    chooseBtn.textContent = shown ? '📷 Change photo' : '📷 Choose photo';
+    chooseBtn.textContent = shown ? '📷 เปลี่ยนรูป' : '📷 เลือกรูป';
     hint.textContent = imagesSupported
-      ? 'Take a picture or pick one from your gallery. It is shrunk automatically.'
-      : 'Photos are off until you run add-photos.sql once in Supabase (see README).';
+      ? 'ถ่ายรูปหรือเลือกจากคลังภาพ ระบบย่อรูปให้อัตโนมัติ'
+      : 'ยังใช้รูปไม่ได้ ต้องรัน add-photos.sql ใน Supabase หนึ่งครั้ง (ดู README)';
   }
 
   document.getElementById('photoChooseBtn').addEventListener('click', () => document.getElementById('photoInput').click());
@@ -2156,7 +2182,7 @@
     e.target.value = '';
     if (!file) return;
     const session = modalImage;                       // identifies this open form, so a late result can't land in another one
-    document.getElementById('photoHint').textContent = 'Preparing photo…';
+    document.getElementById('photoHint').textContent = 'กำลังเตรียมรูป…';
     session.pending = (async () => {
       try{
         const blob = await resizeImageFile(file);
@@ -2166,7 +2192,7 @@
         session.previewUrl = URL.createObjectURL(blob);
         session.remove = false;
       }catch(err){
-        if (modalImage === session) showToast(err.message || 'Could not read that picture');
+        if (modalImage === session) showToast(err.message || 'อ่านรูปนั้นไม่ได้');
       }
     })();
     await session.pending;
@@ -2189,19 +2215,19 @@
     const ch = chargeSegments(it.qty, it.threshold);
     document.getElementById('ipTitle').textContent = it.name;
     document.getElementById('ipPhoto').innerHTML = it.imageUrl
-      ? '<a href="' + escapeHtml(it.imageUrl) + '" target="_blank" rel="noopener" title="Open full size"><img alt="' + escapeHtml(it.name) + '" src="' + escapeHtml(it.imageUrl) + '"></a>'
-      : '<div class="ip-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><div>No photo yet</div><button type="button" class="btn btn-ghost btn-sm needs-staff" id="ipAddPhoto">Add a photo</button></div>';
+      ? '<a href="' + escapeHtml(it.imageUrl) + '" target="_blank" rel="noopener" title="เปิดรูปขนาดเต็ม"><img alt="' + escapeHtml(it.name) + '" src="' + escapeHtml(it.imageUrl) + '"></a>'
+      : '<div class="ip-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><div>ยังไม่มีรูป</div><button type="button" class="btn btn-ghost btn-sm needs-staff" id="ipAddPhoto">เพิ่มรูป</button></div>';
     const tile = (label, value) => '<div class="ip-tile"><div class="ip-label">' + label + '</div><div class="ip-value">' + value + '</div></div>';
     document.getElementById('ipMeta').innerHTML =
-      tile('Category', '<span class="cat-tag">' + escapeHtml(it.category) + '</span>') +
-      tile('Stock', '<span class="stock-pill ' + ch.level + '">' + ch.label + '</span>') +
-      tile('Quantity', escapeHtml(String(it.qty)) + ' <span class="qty-unit">' + escapeHtml(it.unit || '') + '</span>') +
-      tile('Unit price', fmtMoney(it.price || 0)) +
-      tile('SKU', escapeHtml(it.sku || '—')) +
-      tile('Location', escapeHtml(it.location || '—')) +
-      tile('Supplier', escapeHtml(it.supplier || '—')) +
-      tile('Reorder at', escapeHtml(String(it.threshold)) + ' <span class="qty-unit">' + escapeHtml(it.unit || '') + '</span>') +
-      (it.notes ? '<div class="ip-tile ip-wide"><div class="ip-label">Notes</div><div class="ip-value ip-notes">' + escapeHtml(it.notes) + '</div></div>' : '');
+      tile('หมวดหมู่', '<span class="cat-tag">' + escapeHtml(it.category) + '</span>') +
+      tile('สต็อก', '<span class="stock-pill ' + ch.level + '">' + ch.label + '</span>') +
+      tile('จำนวน', escapeHtml(String(it.qty)) + ' <span class="qty-unit">' + escapeHtml(it.unit || '') + '</span>') +
+      tile('ราคาต่อหน่วย', fmtMoney(it.price || 0)) +
+      tile('รหัส SKU', escapeHtml(it.sku || '—')) +
+      tile('ที่เก็บ', escapeHtml(it.location || '—')) +
+      tile('ผู้จำหน่าย', escapeHtml(it.supplier || '—')) +
+      tile('สั่งเพิ่มเมื่อเหลือ', escapeHtml(String(it.threshold)) + ' <span class="qty-unit">' + escapeHtml(it.unit || '') + '</span>') +
+      (it.notes ? '<div class="ip-tile ip-wide"><div class="ip-label">หมายเหตุ</div><div class="ip-value ip-notes">' + escapeHtml(it.notes) + '</div></div>' : '');
     const addBtn = document.getElementById('ipAddPhoto');
     if (addBtn) addBtn.addEventListener('click', () => { const id2 = popupItemId; closeItemPopup(); openModal(id2); });
     document.getElementById('itemViewOverlay').classList.add('open');
@@ -2245,9 +2271,9 @@
       connectionState = 'connecting';
       updateConnectionUI();
       await loadData();
-      showToast('Reconnected to Supabase');
+      showToast('เชื่อมต่อ Supabase ใหม่แล้ว');
     } else {
-      showToast('Supabase isn\'t configured yet — see the banner above');
+      showToast('ยังไม่ได้ตั้งค่า Supabase — ดูแถบข้อความด้านบน');
     }
     btn.style.opacity = '1';
   });
@@ -2262,7 +2288,7 @@
   const tQtyLabel = document.getElementById('tQtyLabel');
 
   function populateItemSelect(presetId){
-    tItem.innerHTML = items.map(i => `<option value="${i.id}">${escapeHtml(i.name)} (${escapeHtml(i.sku || 'no SKU')})</option>`).join('');
+    tItem.innerHTML = items.map(i => `<option value="${i.id}">${escapeHtml(i.name)} (${escapeHtml(i.sku || 'ไม่มี SKU')})</option>`).join('');
     if (presetId && items.some(i => i.id === presetId)) tItem.value = presetId;
   }
 
@@ -2272,22 +2298,22 @@
     tError.classList.remove('show');
 
     if (!it){
-      tStockHint.textContent = 'No item selected.';
+      tStockHint.textContent = 'ยังไม่ได้เลือกสินค้า';
       return;
     }
 
     if (type === 'Adjustment'){
-      tQtyLabel.textContent = 'Corrected stock count';
+      tQtyLabel.textContent = 'ยอดที่นับได้จริง';
       tQty.min = 0;
-      tStockHint.textContent = `Current stock: ${it.qty} ${it.unit || ''}. Enter the true count after a physical check.`;
+      tStockHint.textContent = `สต็อกปัจจุบัน: ${it.qty} ${it.unit || ''} — กรอกยอดที่นับได้จริงหลังตรวจนับ`;
       tStockHint.classList.remove('warn');
     } else {
-      tQtyLabel.textContent = 'Quantity';
+      tQtyLabel.textContent = 'จำนวน';
       tQty.min = 1;
       if (type === 'Issue'){
-        tStockHint.textContent = `Current stock: ${it.qty} ${it.unit || ''} available to issue.`;
+        tStockHint.textContent = `สต็อกปัจจุบัน: ${it.qty} ${it.unit || ''} (เบิกได้ไม่เกินจำนวนนี้)`;
       } else {
-        tStockHint.textContent = `Current stock: ${it.qty} ${it.unit || ''}.`;
+        tStockHint.textContent = `สต็อกปัจจุบัน: ${it.qty} ${it.unit || ''}`;
       }
       tStockHint.classList.remove('warn');
     }
@@ -2295,12 +2321,12 @@
 
   function openTxnModal(itemId, type){
     if (items.length === 0){
-      showToast('Add an item before recording a transaction');
+      showToast('ต้องเพิ่มสินค้าก่อนจึงจะทำรายการสต็อกได้');
       return;
     }
     editingMovementId = null;
-    document.getElementById('txnModalTitle').textContent = 'New stock transaction';
-    document.getElementById('txnSaveBtn').textContent = 'Confirm transaction';
+    document.getElementById('txnModalTitle').textContent = 'ทำรายการสต็อก';
+    document.getElementById('txnSaveBtn').textContent = 'ยืนยันรายการ';
     document.getElementById('txnDeleteBtn').style.display = 'none';
     populateItemSelect(itemId || (items[0] && items[0].id));
     tType.value = type || 'Issue';
@@ -2317,8 +2343,8 @@
     const m = movements.find(x => x.id === movementId);
     if (!m) return;
     editingMovementId = movementId;
-    document.getElementById('txnModalTitle').textContent = 'Edit movement record';
-    document.getElementById('txnSaveBtn').textContent = 'Save changes';
+    document.getElementById('txnModalTitle').textContent = 'แก้ไขรายการเคลื่อนไหว';
+    document.getElementById('txnSaveBtn').textContent = 'บันทึกการแก้ไข';
     document.getElementById('txnDeleteBtn').style.display = 'inline-flex';
 
     populateItemSelect(m.itemId);
@@ -2326,7 +2352,7 @@
       // original item no longer exists — add a disabled placeholder so the record stays identifiable
       const opt = document.createElement('option');
       opt.value = m.itemId;
-      opt.textContent = `${m.itemName} (item deleted)`;
+      opt.textContent = `${m.itemName} (สินค้าถูกลบแล้ว)`;
       tItem.appendChild(opt);
       tItem.value = m.itemId;
     }
@@ -2356,13 +2382,13 @@
     const entered = Number(tQty.value);
 
     if (!Number.isFinite(entered) || entered < 0 || (type !== 'Adjustment' && entered <= 0)){
-      tError.textContent = 'Enter a valid quantity.';
+      tError.textContent = 'กรุณากรอกจำนวนให้ถูกต้อง';
       tError.classList.add('show');
       return;
     }
 
     const it = items.find(i => i.id === tItem.value);
-    if (!it){ showToast('That item no longer exists — it may have been deleted elsewhere'); return; }
+    if (!it){ showToast('ไม่พบสินค้านี้แล้ว — อาจถูกลบไปจากที่อื่น'); return; }
 
     if (editingMovementId){
       await applyMovementEdit(editingMovementId, it, type, entered);
@@ -2384,7 +2410,7 @@
     let after;
     if (type === 'Issue'){
       if (entered > before){
-        tError.textContent = `Cannot issue ${entered} ${it.unit || ''} — only ${before} available in stock.`;
+        tError.textContent = `เบิกไม่ได้ ${entered} ${it.unit || ''} — ในสต็อกมีเพียง ${before}`;
         tError.classList.add('show');
         return;
       }
@@ -2411,16 +2437,16 @@
 
     if (db){
       const { error: qtyErr } = await db.from('items').update({ qty: after, updated_at: new Date().toISOString() }).eq('id', it.id);
-      if (qtyErr){ showToast('Could not update stock'); return; }
+      if (qtyErr){ showToast('อัปเดตสต็อกไม่สำเร็จ'); return; }
       const { error: moveErr } = await db.from('movements').insert(movementToRow(movement));
-      if (moveErr){ showToast('Stock updated, but the movement record failed to save'); }
+      if (moveErr){ showToast('อัปเดตสต็อกแล้ว แต่บันทึกประวัติไม่สำเร็จ'); }
     } else {
       it.qty = after;
       movements.push(movement);
       render();
     }
     closeTxnModal();
-    showToast(`${type} recorded — ${it.name} now at ${after} ${it.unit || ''}`);
+    showToast(`บันทึก${typeLabel(type)}แล้ว — ${it.name} คงเหลือ ${after} ${it.unit || ''}`);
   }
 
   async function applyMovementEdit(movementId, newItem, newType, entered){
@@ -2442,7 +2468,7 @@
 
     if (newType === 'Issue'){
       if (entered > before){
-        tError.textContent = `Cannot issue ${entered} ${newItem.unit || ''} — only ${before} available in stock.`;
+        tError.textContent = `เบิกไม่ได้ ${entered} ${newItem.unit || ''} — ในสต็อกมีเพียง ${before}`;
         tError.classList.add('show');
         return;
       }
@@ -2468,9 +2494,9 @@
         await db.from('items').update({ qty: oldItemNewQty, updated_at: editedAt }).eq('id', oldItem.id);
       }
       const { error: qtyErr } = await db.from('items').update({ qty: after, updated_at: editedAt }).eq('id', newItem.id);
-      if (qtyErr){ showToast('Could not update stock'); return; }
+      if (qtyErr){ showToast('อัปเดตสต็อกไม่สำเร็จ'); return; }
       const { error: moveErr } = await db.from('movements').update(movementToRow(updatedMovement)).eq('id', movementId);
-      if (moveErr){ showToast('Stock updated, but the movement record failed to save'); }
+      if (moveErr){ showToast('อัปเดตสต็อกแล้ว แต่บันทึกประวัติไม่สำเร็จ'); }
     } else {
       if (oldItem) oldItem.qty = oldItemNewQty;
       newItem.qty = after;
@@ -2478,7 +2504,7 @@
       render();
     }
     closeTxnModal();
-    showToast(`Movement updated — ${newItem.name} now at ${after} ${newItem.unit || ''}`);
+    showToast(`แก้ไขรายการแล้ว — ${newItem.name} คงเหลือ ${after} ${newItem.unit || ''}`);
   }
 
   async function deleteMovementRecord(movementId){
@@ -2492,7 +2518,7 @@
       const delta = m.after - m.before;
       restored = Number(it.qty || 0) - delta;
       if (restored < 0){
-        showToast(`Can't delete — would leave "${it.name}" at a negative stock. Adjust it first.`);
+        showToast(`ลบไม่ได้ — จะทำให้ "${it.name}" มีสต็อกติดลบ ให้ปรับยอดสต็อกก่อน`);
         return;
       }
     }
@@ -2500,10 +2526,10 @@
     if (db){
       if (it && restored !== null){
         const { error: qtyErr } = await db.from('items').update({ qty: restored, updated_at: new Date().toISOString() }).eq('id', it.id);
-        if (qtyErr){ showToast('Could not update stock'); return; }
+        if (qtyErr){ showToast('อัปเดตสต็อกไม่สำเร็จ'); return; }
       }
       const { error } = await db.from('movements').delete().eq('id', movementId);
-      if (error){ showToast('Could not delete the movement record'); return; }
+      if (error){ showToast('ลบรายการเคลื่อนไหวไม่สำเร็จ'); return; }
     } else {
       if (it && restored !== null) it.qty = restored;
       movements = movements.filter(x => x.id !== movementId);
@@ -2511,13 +2537,13 @@
     }
     closeTxnModal();
     closeViewModal();
-    showToast('Movement record deleted, stock updated');
+    showToast('ลบรายการแล้ว และปรับสต็อกกลับให้แล้ว');
   }
 
   function confirmDeleteMovement(movementId){
     const m = movements.find(x => x.id === movementId);
     if (!m) return;
-    if (!confirm(`Delete this ${m.type} record for "${m.itemName}"? The affected item's stock will be adjusted back automatically.`)) return;
+    if (!confirm(`ลบรายการ${typeLabel(m.type)}ของ "${m.itemName}" ใช่ไหม? ระบบจะปรับสต็อกของสินค้านี้กลับให้อัตโนมัติ`)) return;
     deleteMovementRecord(movementId);
   }
 
@@ -2547,16 +2573,16 @@
     const itemStillExists = items.some(i => i.id === m.itemId);
 
     const rows = [
-      ['Item', `${escapeHtml(m.itemName)}${itemStillExists ? '' : ' (deleted)'}`],
-      ['SKU', escapeHtml(m.sku || '—')],
-      ['Movement type', `<span class="move-badge type-${m.type.toLowerCase()}">${escapeHtml(m.type)}</span>`],
-      ['Quantity change', `${deltaLabel} ${escapeHtml(m.unit || '')}`],
-      ['Before → After', `${m.before} → ${m.after} ${escapeHtml(m.unit || '')}`],
-      ['Reference / reason', escapeHtml(m.reason || '—')],
-      ['Recorded by', escapeHtml(m.person || '—')],
-      ['Recorded at', fmtTimestamp(m.timestamp)],
+      ['สินค้า', `${escapeHtml(m.itemName)}${itemStillExists ? '' : ' (ถูกลบแล้ว)'}`],
+      ['รหัส SKU', escapeHtml(m.sku || '—')],
+      ['ประเภทรายการ', `<span class="move-badge type-${m.type.toLowerCase()}">${escapeHtml(typeLabel(m.type))}</span>`],
+      ['จำนวนที่เปลี่ยน', `${deltaLabel} ${escapeHtml(m.unit || '')}`],
+      ['ก่อน → หลัง', `${m.before} → ${m.after} ${escapeHtml(m.unit || '')}`],
+      ['อ้างอิง / เหตุผล', escapeHtml(m.reason || '—')],
+      ['ผู้บันทึก', escapeHtml(m.person || '—')],
+      ['บันทึกเมื่อ', fmtTimestamp(m.timestamp)],
     ];
-    if (m.editedAt) rows.push(['Last edited', fmtTimestamp(m.editedAt)]);
+    if (m.editedAt) rows.push(['แก้ไขล่าสุด', fmtTimestamp(m.editedAt)]);
 
     document.getElementById('viewBody').innerHTML = rows.map(([label, value]) => `
       <div class="view-row">
@@ -2581,7 +2607,7 @@
 
   // ---------- Sign-in, roles, accounts ----------
   const byId = id => document.getElementById(id);
-  const ROLE_LABELS = { admin: 'Admin', staff: 'Staff', viewer: 'Viewer' };
+  const ROLE_LABELS = { admin: 'ผู้ดูแลระบบ', staff: 'พนักงาน', viewer: 'ดูอย่างเดียว' };
   function roleLabel(r){ return ROLE_LABELS[r] || r || ''; }
 
   // can('staff') = add/edit items and move stock; can('admin') = everything.
@@ -2590,7 +2616,7 @@
     if (level === 'admin') return currentRole === 'admin';
     return currentRole === 'admin' || currentRole === 'staff';
   }
-  function deny(){ showToast('Your account isn\'t allowed to do that'); }
+  function deny(){ showToast('บัญชีของคุณไม่มีสิทธิ์ทำสิ่งนี้'); }
 
   function applyRoleClasses(){
     const b = document.body;
@@ -2610,25 +2636,25 @@
 
   function friendlyAuthError(err){
     const m = String((err && err.message) || err || '');
-    if (/invalid login credentials/i.test(m)) return 'Wrong email or password.';
-    if (/email not confirmed/i.test(m)) return 'This account is not confirmed yet. Ask your administrator.';
-    if (/rate limit|too many|over_request/i.test(m)) return 'Too many tries. Please wait a minute and try again.';
-    if (/failed to fetch|network/i.test(m)) return 'Can\'t reach the server. Check your internet connection.';
-    return m || 'Could not sign in.';
+    if (/invalid login credentials/i.test(m)) return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+    if (/email not confirmed/i.test(m)) return 'บัญชีนี้ยังไม่ได้ยืนยัน กรุณาติดต่อผู้ดูแลระบบ';
+    if (/rate limit|too many|over_request/i.test(m)) return 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
+    if (/failed to fetch|network/i.test(m)) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต';
+    return m || 'เข้าสู่ระบบไม่สำเร็จ';
   }
 
   async function enterApp(user){
     currentUser = user;
     const { data: prof, error } = await db.from('profiles').select('*').eq('id', user.id).single();
     if (error || !prof){
-      byId('authPendingTitle').textContent = 'Setup is not finished';
-      byId('authPendingText').textContent = 'You signed in, but the login tables are missing in the database. Ask the administrator to run add-login.sql in Supabase (README, section D).' + (error && error.message ? ' (' + error.message + ')' : '');
+      byId('authPendingTitle').textContent = 'ตั้งค่ายังไม่เสร็จ';
+      byId('authPendingText').textContent = 'เข้าสู่ระบบได้ แต่ฐานข้อมูลยังไม่มีตารางสำหรับระบบล็อกอิน กรุณาให้ผู้ดูแลระบบรัน add-login.sql ใน Supabase (README หัวข้อ D)' + (error && error.message ? ' (' + error.message + ')' : '');
       showAuth('pending');
       return;
     }
     if (!prof.active){
-      byId('authPendingTitle').textContent = 'Waiting for approval';
-      byId('authPendingText').textContent = 'Your account (' + (prof.email || user.email) + ') exists, but an administrator still has to approve it. Please ask them, then sign in again.';
+      byId('authPendingTitle').textContent = 'รอการอนุมัติ';
+      byId('authPendingText').textContent = 'บัญชีของคุณ (' + (prof.email || user.email) + ') ถูกสร้างแล้ว แต่ผู้ดูแลระบบยังต้องอนุมัติก่อน กรุณาแจ้งผู้ดูแลระบบ แล้วเข้าสู่ระบบอีกครั้ง';
       showAuth('pending');
       return;
     }
@@ -2692,22 +2718,22 @@
   async function changePassword(){
     const a = byId('pwNew').value, b = byId('pwNew2').value, msg = byId('pwMsg');
     msg.className = 'pw-msg';
-    if (a.length < 8){ msg.textContent = 'Use at least 8 characters.'; msg.classList.add('err'); return; }
-    if (a !== b){ msg.textContent = 'The two passwords don\'t match.'; msg.classList.add('err'); return; }
+    if (a.length < 8){ msg.textContent = 'ใช้อย่างน้อย 8 ตัวอักษร'; msg.classList.add('err'); return; }
+    if (a !== b){ msg.textContent = 'รหัสผ่านสองช่องไม่ตรงกัน'; msg.classList.add('err'); return; }
     const btn = byId('pwSaveBtn');
     btn.disabled = true;
     const { error } = await db.auth.updateUser({ password: a });
     btn.disabled = false;
     if (error){ msg.textContent = friendlyAuthError(error); msg.classList.add('err'); return; }
     byId('pwNew').value = ''; byId('pwNew2').value = '';
-    msg.textContent = 'Password changed.'; msg.classList.add('ok');
+    msg.textContent = 'เปลี่ยนรหัสผ่านแล้ว'; msg.classList.add('ok');
   }
 
   // ----- admins: approve people and set their role -----
   async function openUsersModal(){
     if (!can('admin')){ deny(); return; }
     closeAccountModal();
-    byId('usersList').innerHTML = '<div class="users-loading">Loading…</div>';
+    byId('usersList').innerHTML = '<div class="users-loading">กำลังโหลด…</div>';
     byId('usersOverlay').classList.add('open');
     await renderUsers();
   }
@@ -2718,26 +2744,26 @@
   async function renderUsers(){
     const list = byId('usersList');
     const { data, error } = await db.from('profiles').select('*').order('created_at', { ascending: true });
-    if (error){ list.innerHTML = '<div class="users-loading">Could not load users: ' + escapeHtml(error.message || '') + '</div>'; return; }
+    if (error){ list.innerHTML = '<div class="users-loading">โหลดรายชื่อผู้ใช้ไม่ได้: ' + escapeHtml(error.message || '') + '</div>'; return; }
     const rows = (data || []).slice().sort((a, b) => (a.active === b.active ? 0 : a.active ? 1 : -1));   // waiting ones first
     list.innerHTML = rows.map(u => {
       const me = currentUser && u.id === currentUser.id;
       return '<div class="user-row ' + (u.active ? '' : 'pending') + '" data-id="' + escapeHtml(u.id) + '">' +
-        '<div class="user-main"><div class="user-email">' + escapeHtml(u.email || '(no email)') + (me ? ' <span class="you-tag">you</span>' : '') + '</div>' +
-        '<div class="user-status">' + (u.active ? 'Approved' : 'Waiting for approval') + '</div></div>' +
+        '<div class="user-main"><div class="user-email">' + escapeHtml(u.email || '(no email)') + (me ? ' <span class="you-tag">คุณ</span>' : '') + '</div>' +
+        '<div class="user-status">' + (u.active ? 'อนุมัติแล้ว' : 'รอการอนุมัติ') + '</div></div>' +
         '<select class="user-role" ' + (me ? 'disabled' : '') + '>' +
           ['admin', 'staff', 'viewer'].map(r => '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + roleLabel(r) + '</option>').join('') +
         '</select>' +
-        '<label class="user-active"><input type="checkbox" ' + (u.active ? 'checked' : '') + ' ' + (me ? 'disabled' : '') + '> Approved</label>' +
+        '<label class="user-active"><input type="checkbox" ' + (u.active ? 'checked' : '') + ' ' + (me ? 'disabled' : '') + '> อนุมัติแล้ว</label>' +
       '</div>';
-    }).join('') || '<div class="users-loading">No users yet.</div>';
+    }).join('') || '<div class="users-loading">ยังไม่มีผู้ใช้</div>';
     list.querySelectorAll('.user-row').forEach(row => {
       const id = row.dataset.id;
       const sel = row.querySelector('.user-role');
       const chk = row.querySelector('input[type=checkbox]');
       const save = async () => {
         const { error: e2 } = await db.from('profiles').update({ role: sel.value, active: chk.checked }).eq('id', id);
-        showToast(e2 ? 'Could not save that change' : 'Saved');
+        showToast(e2 ? 'บันทึกการเปลี่ยนแปลงไม่สำเร็จ' : 'บันทึกแล้ว');
         renderUsers();
       };
       sel.addEventListener('change', save);
@@ -2751,9 +2777,9 @@
     const password = byId('loginPassword').value;
     const errEl = byId('loginError');
     errEl.textContent = '';
-    if (!email || !password){ errEl.textContent = 'Please type your email and password.'; return; }
+    if (!email || !password){ errEl.textContent = 'กรุณากรอกอีเมลและรหัสผ่าน'; return; }
     const btn = byId('loginBtn');
-    btn.disabled = true; btn.textContent = 'Signing in…';
+    btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ…';
     try{
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error){ errEl.textContent = friendlyAuthError(error); return; }
@@ -2762,7 +2788,7 @@
     }catch(err){
       errEl.textContent = friendlyAuthError(err);
     }finally{
-      btn.disabled = false; btn.textContent = 'Sign in';
+      btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
     }
   });
   byId('pendingSignOut').addEventListener('click', signOut);
